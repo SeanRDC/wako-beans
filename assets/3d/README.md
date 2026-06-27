@@ -14,6 +14,9 @@ blender -b --factory-startup -P assets/3d/render.py -- --job spin     # 24 frame
 blender -b --factory-startup -P assets/3d/render.py -- --job row      # all five in a line, 2400 x 900
 blender -b --factory-startup -P assets/3d/beans.py  -- --job species  # each species' beans, 960 x 1200
 blender -b --factory-startup -P assets/3d/beans.py  -- --job bed      # a bed of mixed beans, 1920 x 1080
+
+# 3. turn the renders into the site's WebP files
+node scripts/images.mjs
 ```
 
 Options: `--only atok,lipa` · `--samples 72` · `--scale 0.5` for a quick look · `--force` to render over a file that exists. Renders land in `assets/3d/out`, which is not in git.

@@ -11,6 +11,7 @@ const renders = join(root, "assets", "3d", "out", "renders");
 const out = join(root, "public", "images");
 
 const slugs = ["atok", "apo", "kulaman", "amadeo", "lipa"];
+const kinds = ["arabica", "robusta", "excelsa", "liberica"];
 
 let made = 0;
 async function make(src, dest, edit) {
@@ -50,5 +51,11 @@ for (const slug of slugs) {
   await make(src, join(out, "bags", `${slug}-sm.webp`), async (s) => (await feather(s, bag)).resize(500).webp({ quality: 84, alphaQuality: 90, effort: 5 }));
 }
 
+for (const kind of kinds) {
+  await make(join(renders, "species", `${kind}.png`), join(out, "beans", `${kind}.webp`), async (s) =>
+    (await feather(s, { side: 0.08, bottom: 0.06, top: 0.06 })).webp({ quality: 86, alphaQuality: 92, effort: 5 }),
+  );
+}
+await make(join(renders, "bed.png"), join(out, "beans", "bed.webp"), async (s) => sharp(s).webp({ quality: 80, effort: 5 }));
 
 console.log(`${made} images written to public`);

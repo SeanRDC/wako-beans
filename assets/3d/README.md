@@ -42,3 +42,7 @@ One HTML page, 8 px to the millimetre: front, right gusset, back, left gusset, 3
 ## The beans (`beans.py`)
 
 Each species has its own bean: arabica an oval with an S-shaped crease, robusta rounder with a straight one, excelsa a small teardrop, liberica the largest, lopsided, with a hooked tip. Every bean gets a slightly different roast from its object's random value, pale chaff in the crease, and oil on the dark roasts.
+
+## The pictures on the site
+
+The renders use a transparent film with a shadow-catcher floor, so each can sit on any colour field. `scripts/images.mjs` fades the alpha out toward the frame's edges, where the soft floor shadow would otherwise end in a straight line.

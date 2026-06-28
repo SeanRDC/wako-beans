@@ -24,10 +24,30 @@ async function make(src, dest, edit) {
   made += 1;
 }
 
+/**
+ * The renders keep a soft floor shadow that runs to the edge of the frame. On a colour
+ * field that edge would show as a faint box, so the alpha fades out toward the sides
+ * and the bottom. `side` and `bottom` are the share of the frame the fade takes.
+ */
+async function feather(src, { side, bottom, top = 0 }) {
+  const { width: w, height: h } = await sharp(src).metadata();
+  const stops = (a, b) =>
+    `<stop offset="0" stop-opacity="0"/><stop offset="${a}" stop-opacity="1"/><stop offset="${1 - b}" stop-opacity="1"/><stop offset="1" stop-opacity="0"/>`;
+  const mask = (id, x2, y2, a, b) =>
+    Buffer.from(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}" stop-color="#fff">${stops(a, b)}</linearGradient></defs><rect width="${w}" height="${h}" fill="url(#${id})"/></svg>`,
+    );
+  const across = await sharp(src).composite([{ input: mask("h", 1, 0, side, side), blend: "dest-in" }]).png().toBuffer();
+  const down = await sharp(across).composite([{ input: mask("v", 0, 1, Math.max(top, 0.001), bottom), blend: "dest-in" }]).png().toBuffer();
+  return sharp(down);
+}
+
+const bag = { side: 0.15, bottom: 0.065 };
+
 for (const slug of slugs) {
   const src = join(renders, "hero", `${slug}.png`);
-  await make(src, join(out, "bags", `${slug}.webp`), async (s) => sharp(s).webp({ quality: 88, alphaQuality: 92, effort: 5 }));
-  await make(src, join(out, "bags", `${slug}-sm.webp`), async (s) => sharp(s).resize(500).webp({ quality: 84, alphaQuality: 90, effort: 5 }));
+  await make(src, join(out, "bags", `${slug}.webp`), async (s) => (await feather(s, bag)).webp({ quality: 88, alphaQuality: 92, effort: 5 }));
+  await make(src, join(out, "bags", `${slug}-sm.webp`), async (s) => (await feather(s, bag)).resize(500).webp({ quality: 84, alphaQuality: 90, effort: 5 }));
 }
 
 

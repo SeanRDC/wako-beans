@@ -230,13 +230,14 @@ def job_bed(out, samples, scale):
     meshes = {k: [bean_mesh(f"{k} bed {i}", k, seed=10 + i) for i in range(3)] for k in kinds}
     mats = {k: bean_material(k) for k in kinds}
     half_x, half_y = 0.105, 0.062
-    # three layers on a staggered grid, each a little looser and more tumbled than the one below
-    for layer, (pitch, lift, lean) in enumerate(((0.0084, 0.0022, 0.3), (0.0096, 0.0060, 0.7), (0.0112, 0.0096, 1.0))):
+    # four layers, packed closer than a bean is long: the floor layer overlaps itself and is
+    # hidden by the ones above, so no tray shows through and nothing looks afloat
+    for layer, (pitch, lift, lean) in enumerate(((0.0066, 0.0020, 0.2), (0.0074, 0.0052, 0.6), (0.0086, 0.0084, 0.9), (0.0104, 0.0114, 1.0))):
         ny = int(2 * half_y / (pitch * 0.86)) + 2
         nx = int(2 * half_x / pitch) + 2
         for iy in range(ny):
             for ix in range(nx):
-                if layer == 2 and rng.random() < 0.25:
+                if layer == 3 and rng.random() < 0.25:
                     continue
                 x = -half_x + (ix + 0.5 * (iy % 2)) * pitch + rng.uniform(-1, 1) * pitch * 0.22
                 y = -half_y + iy * pitch * 0.86 + rng.uniform(-1, 1) * pitch * 0.22

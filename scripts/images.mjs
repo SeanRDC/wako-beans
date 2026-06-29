@@ -57,5 +57,6 @@ for (const kind of kinds) {
   );
 }
 await make(join(renders, "bed.png"), join(out, "beans", "bed.webp"), async (s) => sharp(s).webp({ quality: 80, effort: 5 }));
+await make(join(renders, "row.png"), join(out, "row.webp"), async (s) => (await feather(s, { side: 0.05, bottom: 0.08 })).webp({ quality: 86, alphaQuality: 92, effort: 5 }));
 
 console.log(`${made} images written to public`);

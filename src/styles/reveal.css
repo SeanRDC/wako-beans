@@ -1,0 +1,32 @@
+/* Entrances: parts that rise or unmask once, as they come into view. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+
+  /* a mask reveal clips the child, never the watched element itself: an element
+     clipped to nothing is not seen as on screen, and would never be revealed */
+  .js [data-reveal="mask"] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js [data-reveal="mask"] > * {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 1100ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+
+  .js [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js [data-reveal="mask"].is-in > * {
+    clip-path: inset(0 0 0 0);
+  }
+}

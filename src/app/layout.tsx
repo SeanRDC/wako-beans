@@ -21,8 +21,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${unbounded.variable} ${onest.variable}`}>
+    <html lang="en" className={`${unbounded.variable} ${onest.variable}`} suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <a className="skip" href="#main">
+          Skip to the content
+        </a>
         <Providers>
           <main id="main">{children}</main>
         </Providers>

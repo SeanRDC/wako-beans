@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Onest, Unbounded } from "next/font/google";
 import type { ReactNode } from "react";
+import { Bar } from "@/components/Bar";
 import { Providers } from "@/components/Providers";
 import "@/styles/base.css";
 import "@/styles/type.css";
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to the content
         </a>
         <Providers>
+          <Bar />
           <main id="main">{children}</main>
         </Providers>
       </body>

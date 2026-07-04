@@ -1,0 +1,68 @@
+/* The bar: wordmark, a few links, the bag. */
+
+.bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  height: var(--bar);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-inline: var(--gutter);
+  color: var(--bar-ink, var(--white));
+  background: var(--bar-ground, transparent);
+}
+
+.bar-mark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.0625rem;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  line-height: 1;
+  padding-block: 12px;
+}
+
+.bar-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 36px);
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.bar-links a,
+.bar-bag {
+  padding-block: 12px;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.bar-bag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bar-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding-inline: 7px;
+  background: var(--bar-ink, var(--white));
+  color: var(--bar-ground-solid, var(--carmine));
+  font-size: var(--step-small);
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 720px) {
+  .bar-links .bar-hide {
+    display: none;
+  }
+}

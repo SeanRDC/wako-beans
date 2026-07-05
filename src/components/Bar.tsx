@@ -1,10 +1,55 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 import "@/styles/bar.css";
 
-/** The bar: wordmark, a few links, the bag. */
+/**
+ * The bar: wordmark, a few links, the bag. It takes the colours of whatever field
+ * is under it.
+ */
 export function Bar() {
+  const ref = useRef<HTMLElement>(null);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const bar = ref.current;
+    if (!bar) return;
+    let frame = 0;
+
+    const paint = () => {
+      frame = 0;
+      const under = document
+        .elementsFromPoint(window.innerWidth / 2, 28)
+        .find((el) => !bar.contains(el) && el.closest("[data-field]"));
+      const field = under?.closest<HTMLElement>("[data-field]");
+      if (!field) return;
+      const style = getComputedStyle(field);
+      const ground = style.getPropertyValue("--ground").trim();
+      const ink = style.getPropertyValue("--ink").trim();
+      bar.style.setProperty("--bar-ink", field.dataset.barInk ?? ink);
+      bar.style.setProperty("--bar-ground-solid", field.dataset.barInk ? "#1e1c1b" : ground);
+      bar.style.setProperty("--bar-ground", field.dataset.bar === "clear" ? "transparent" : ground);
+    };
+    const queue = () => {
+      if (!frame) frame = requestAnimationFrame(paint);
+    };
+
+    paint();
+    const settle = setTimeout(paint, 400);
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    return () => {
+      clearTimeout(settle);
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", queue);
+    };
+  }, [pathname]);
+
   return (
-    <header className="bar">
+    <header ref={ref} className="bar">
       <Link href="/" className="bar-mark" aria-label="Wako Beans, home">
         Wako Beans
       </Link>

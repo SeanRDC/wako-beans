@@ -14,6 +14,11 @@
   padding-inline: var(--gutter);
   color: var(--bar-ink, var(--white));
   background: var(--bar-ground, transparent);
+  transition: transform 420ms var(--ease-out);
+}
+
+.bar[data-hidden="true"] {
+  transform: translateY(-100%);
 }
 
 .bar-mark {

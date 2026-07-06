@@ -2,24 +2,31 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import "@/styles/bar.css";
 
 /**
  * The bar: wordmark, a few links, the bag. It takes the colours of whatever field
- * is under it.
+ * is under it, hides while you scroll down and comes back when you scroll up.
  */
 export function Bar() {
   const ref = useRef<HTMLElement>(null);
   const pathname = usePathname();
+  const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
     const bar = ref.current;
     if (!bar) return;
     let frame = 0;
+    let lastY = window.scrollY;
 
     const paint = () => {
       frame = 0;
+      const y = window.scrollY;
+      if (Math.abs(y - lastY) > 6) {
+        setHidden(y > lastY && y > 240);
+        lastY = y;
+      }
       const under = document
         .elementsFromPoint(window.innerWidth / 2, 28)
         .find((el) => !bar.contains(el) && el.closest("[data-field]"));
@@ -49,7 +56,7 @@ export function Bar() {
   }, [pathname]);
 
   return (
-    <header ref={ref} className="bar">
+    <header ref={ref} className="bar" data-hidden={hidden}>
       <Link href="/" className="bar-mark" aria-label="Wako Beans, home">
         Wako Beans
       </Link>

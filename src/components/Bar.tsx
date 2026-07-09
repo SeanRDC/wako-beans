@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { TLink } from "./TLink";
 import "@/styles/bar.css";
 
 /**
@@ -57,17 +57,17 @@ export function Bar() {
 
   return (
     <header ref={ref} className="bar" data-hidden={hidden}>
-      <Link href="/" className="bar-mark" aria-label="Wako Beans, home">
+      <TLink href="/" className="bar-mark" aria-label="Wako Beans, home">
         Wako Beans
-      </Link>
+      </TLink>
       <nav className="bar-links" aria-label="Main">
-        <Link href="/shop">Shop</Link>
-        <Link href="/#species" className="bar-hide">
+        <TLink href="/shop">Shop</TLink>
+        <TLink href="/#species" className="bar-hide">
           Species
-        </Link>
-        <Link href="/#brew" className="bar-hide">
+        </TLink>
+        <TLink href="/#brew" className="bar-hide">
           Brew
-        </Link>
+        </TLink>
         <button type="button" className="bar-bag">
           Bag
           <span className="bar-count">0</span>

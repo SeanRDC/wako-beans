@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { TLink } from "./TLink";
 import "@/styles/foot.css";
 
 /** The close of every page: one quiet line. */
@@ -7,7 +7,7 @@ export function Foot() {
     <footer className="foot">
       <p>Wako Beans, a portfolio concept</p>
       <nav aria-label="Footer">
-        <Link href="/shop">Shop</Link>
+        <TLink href="/shop">Shop</TLink>
         <a href="https://github.com/SeanRDC" target="_blank" rel="noreferrer">
           GitHub
         </a>

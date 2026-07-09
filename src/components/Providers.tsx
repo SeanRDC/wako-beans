@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 import { ScrollTrigger, scrollToTop, startScroll } from "@/lib/scroll";
+import { arrive } from "@/lib/transition";
 import "@/styles/reveal.css";
 
 /** Everything that has to start once in the browser: smooth scroll and reveals. */
@@ -11,9 +12,10 @@ export function Providers({ children }: { children: ReactNode }) {
 
   useEffect(() => startScroll(), []);
 
-  // each page: start at the top and watch its parts come into view
+  // each page: start at the top, let the sheet leave, and watch its parts come into view
   useEffect(() => {
     if (!window.location.hash) scrollToTop();
+    arrive();
 
     const seen = new IntersectionObserver(
       (entries) => {

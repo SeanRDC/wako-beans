@@ -1,0 +1,10 @@
+/* Page change: a sheet of colour crosses the screen. */
+
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: var(--sheet, var(--char));
+  transform: translateY(101%);
+  pointer-events: none;
+}

@@ -1,0 +1,55 @@
+"use client";
+
+import { gsap, reducedMotion } from "./scroll";
+
+/** Page change: a sheet of colour rises over the page, the route swaps under it, and it leaves by the top. */
+
+let busy = false;
+let waiting = false;
+let fallback: ReturnType<typeof setTimeout> | undefined;
+
+const sheet = () => document.querySelector<HTMLElement>(".sheet");
+
+export function leave(push: () => void, colour = "#1e1c1b") {
+  const el = sheet();
+  if (!el || reducedMotion()) {
+    push();
+    return;
+  }
+  if (busy) return;
+  busy = true;
+  el.style.setProperty("--sheet", colour);
+  gsap.fromTo(
+    el,
+    { yPercent: 101, autoAlpha: 1 },
+    {
+      yPercent: 0,
+      duration: 0.6,
+      ease: "power3.inOut",
+      onComplete: () => {
+        waiting = true;
+        push();
+        // if the route never changes (same page, a failed load), do not leave the sheet up
+        fallback = setTimeout(arrive, 2500);
+      },
+    },
+  );
+}
+
+export function arrive() {
+  const el = sheet();
+  if (!el || !waiting) return;
+  waiting = false;
+  clearTimeout(fallback);
+
+  gsap.to(el, {
+    yPercent: -101,
+    duration: 0.7,
+    ease: "power3.inOut",
+    delay: 0.12,
+    onComplete: () => {
+      gsap.set(el, { yPercent: 101 });
+      busy = false;
+    },
+  });
+}

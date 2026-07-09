@@ -7,6 +7,7 @@ import { Providers } from "@/components/Providers";
 import "@/styles/base.css";
 import "@/styles/type.css";
 import "@/styles/controls.css";
+import "@/styles/sheet.css";
 
 const unbounded = Unbounded({ subsets: ["latin"], weight: ["800"], variable: "--font-unbounded", display: "swap" });
 const onest = Onest({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-onest", display: "swap" });
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <main id="main">{children}</main>
           <Foot />
         </Providers>
+        <div className="sheet" aria-hidden="true" />
       </body>
     </html>
   );

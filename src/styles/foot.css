@@ -1,0 +1,43 @@
+/* The foot: one quiet line. */
+
+.foot {
+  padding: 30svh var(--gutter) 30px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 24px;
+  font-size: 0.875rem;
+  color: var(--soft);
+}
+
+.foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  color: var(--ink);
+}
+
+.foot nav a {
+  padding-block: 8px;
+}
+
+.foot-end {
+  text-align: right;
+}
+
+.foot a {
+  color: var(--ink);
+}
+
+@media (max-width: 860px) {
+  .foot {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding-top: 20svh;
+    padding-bottom: 24px;
+  }
+
+  .foot-end {
+    text-align: left;
+  }
+}

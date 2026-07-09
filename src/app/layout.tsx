@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Onest, Unbounded } from "next/font/google";
 import type { ReactNode } from "react";
 import { Bar } from "@/components/Bar";
+import { Foot } from "@/components/Foot";
 import { Providers } from "@/components/Providers";
 import "@/styles/base.css";
 import "@/styles/type.css";
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Providers>
           <Bar />
           <main id="main">{children}</main>
+          <Foot />
         </Providers>
       </body>
     </html>

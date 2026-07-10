@@ -1,4 +1,4 @@
-/* Wako Beans: the colour and type tokens, and the reset. */
+/* Wako Beans: the colour and type tokens, the reset, and the reduced-motion rule. */
 
 :root {
   /* the five colours of the shelf, plus paper white */
@@ -145,4 +145,16 @@ h4 {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

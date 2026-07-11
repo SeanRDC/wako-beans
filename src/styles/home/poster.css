@@ -1,0 +1,112 @@
+/* Home 1. The pinned poster. */
+
+.poster {
+  position: relative;
+}
+
+.panel {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--ground);
+  color: var(--ink);
+}
+
+.panel-title {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: clamp(76px, 12svh, 124px);
+  text-align: center;
+  font-size: 9.7vw;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.panel-title .word {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+
+.panel-title .word + .word {
+  margin-left: 0.28em;
+}
+
+.panel-title .ch {
+  display: inline-block;
+}
+
+/* The bag: its picture has clear margins, so it is set larger than the screen and placed
+   so the bag itself runs from just under the bar to the bottom edge. */
+.panel-bagw {
+  --bag-h: calc((100svh - 96px) * 1.2);
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: calc(72px - var(--bag-h) * 0.105);
+  height: var(--bag-h);
+  aspect-ratio: 2 / 3;
+  margin-left: calc(var(--bag-h) * -1 / 3);
+}
+
+.panel-bag {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: 50% 85%;
+}
+
+.panel-alt {
+  position: absolute;
+  z-index: 4;
+  left: var(--gutter);
+  top: 56%;
+  font-weight: 500;
+}
+
+.panel-alt-n {
+  font-size: var(--step-head);
+  margin-bottom: 6px;
+}
+
+.panel-facts {
+  position: absolute;
+  z-index: 4;
+  right: var(--gutter);
+  top: 56%;
+  width: max-content;
+  max-width: 30vw;
+  font-weight: 500;
+}
+
+.panel-facts p {
+  max-width: 25ch;
+}
+
+.panel-name {
+  font-size: min(var(--step-head), 4.4vw);
+  margin-bottom: 10px;
+}
+
+.panel-say {
+  position: absolute;
+  z-index: 4;
+  left: var(--gutter);
+  bottom: 32px;
+  max-width: 27ch;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.panel-buy {
+  position: absolute;
+  z-index: 4;
+  right: var(--gutter);
+  bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}

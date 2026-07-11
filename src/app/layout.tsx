@@ -7,6 +7,7 @@ import { Providers } from "@/components/Providers";
 import "@/styles/base.css";
 import "@/styles/type.css";
 import "@/styles/controls.css";
+import "@/styles/plain.css";
 import "@/styles/sheet.css";
 
 const unbounded = Unbounded({ subsets: ["latin"], weight: ["800"], variable: "--font-unbounded", display: "swap" });

@@ -1,0 +1,26 @@
+/* The small pages: credits, not found, an empty bag. */
+
+.plain {
+  min-height: 80svh;
+  padding: calc(var(--bar) + clamp(40px, 7vw, 96px)) var(--gutter) var(--section);
+  display: grid;
+  gap: 40px;
+  align-content: start;
+  justify-items: start;
+}
+
+.plain h1 {
+  font-size: clamp(2.5rem, 8vw, 8rem);
+  line-height: 0.9;
+}
+
+.credit-list {
+  display: grid;
+  gap: 28px;
+  max-width: 62ch;
+}
+
+.credit-list a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

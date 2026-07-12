@@ -1,5 +1,9 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import { coffees, fieldStyle } from "@/content/coffees";
 import { formatNumber } from "@/lib/format";
+import { gsap } from "@/lib/scroll";
 import "@/styles/home/poster.css";
 
 const TITLE = ["Wako", "Beans"];
@@ -27,11 +31,37 @@ function Title({ first }: { first: boolean }) {
 }
 
 /**
- * The poster: five sheets of colour, one for each coffee, highest farm first.
+ * The pinned poster. The title holds its place while five sheets of colour rise
+ * over one another, highest farm first.
  */
 export function Poster() {
+  const root = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const panels = gsap.utils.toArray<HTMLElement>(".panel", el);
+
+      const story = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.5 },
+      });
+      // each sheet rises over the one before it, straight after it has settled
+      panels.forEach((panel, i) => {
+        if (i === 0) return;
+        const at = i - 1;
+        story.fromTo(panel, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1, ease: "power2.inOut" }, at);
+      });
+    });
+
+    return () => mm.revert();
+  }, []);
+
   return (
-    <section className="poster" aria-label="The five coffees, from the highest farm to the lowest">
+    <section ref={root} className="poster" aria-label="The five coffees, from the highest farm to the lowest">
       <div className="poster-stage">
         {coffees.map((coffee, i) => (
           <article className="panel" key={coffee.slug} style={fieldStyle(coffee)} data-field data-bar="clear">

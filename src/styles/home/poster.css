@@ -13,6 +13,31 @@
   color: var(--ink);
 }
 
+/* With script and motion, the five sheets share one pinned screen and the scroll wipes between them. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .poster {
+    height: 700svh;
+  }
+
+  .js .poster-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 560px;
+    overflow: hidden;
+  }
+
+  .js .poster .panel {
+    position: absolute;
+    inset: 0;
+    height: auto;
+  }
+
+  .js .poster .panel:not(:first-child) {
+    clip-path: inset(100% 0 0 0);
+  }
+}
+
 .panel-title {
   position: absolute;
   z-index: 3;

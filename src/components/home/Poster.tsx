@@ -32,7 +32,7 @@ function Title({ first }: { first: boolean }) {
 
 /**
  * The pinned poster. The title holds its place while five sheets of colour rise
- * over one another, highest farm first.
+ * over one another, highest farm first, and the altitude counts down with the scroll.
  */
 export function Poster() {
   const root = useRef<HTMLElement>(null);
@@ -45,6 +45,12 @@ export function Poster() {
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const panels = gsap.utils.toArray<HTMLElement>(".panel", el);
       const bags = panels.map((p) => p.querySelector<HTMLElement>(".panel-bag"));
+      const readouts = gsap.utils.toArray<HTMLElement>(".panel-alt-n", el);
+      const height = { v: coffees[0].altitude };
+      const write = () => {
+        const text = formatNumber(height.v);
+        for (const node of readouts) node.textContent = text;
+      };
 
       const story = gsap.timeline({
         defaults: { ease: "none" },
@@ -57,7 +63,8 @@ export function Poster() {
         story
           .fromTo(panel, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1, ease: "power2.inOut" }, at)
           .fromTo(bags[i], { yPercent: 24, rotate: 7 }, { yPercent: 0, rotate: 0, duration: 1, ease: "power2.out" }, at)
-          .to(bags[i - 1], { yPercent: -12, scale: 0.9, rotate: -4, duration: 1, ease: "power1.in" }, at);
+          .to(bags[i - 1], { yPercent: -12, scale: 0.9, rotate: -4, duration: 1, ease: "power1.in" }, at)
+          .to(height, { v: coffees[i].altitude, duration: 1, ease: "power2.inOut", onUpdate: write }, at);
       });
     });
 

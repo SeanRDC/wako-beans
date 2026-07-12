@@ -52,6 +52,15 @@ export function Poster() {
         for (const node of readouts) node.textContent = text;
       };
 
+      // arrival: letters rise, the bag settles, the corners follow
+      const intro = gsap.timeline({ paused: true, defaults: { ease: "power4.out" } });
+      intro
+        .fromTo(".panel:first-child .ch", { y: 0, yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: 0.045 }, 0.15)
+        .fromTo(bags[0], { yPercent: 22, rotate: 6 }, { yPercent: 0, rotate: 0, duration: 1.4 }, 0.25)
+        .fromTo(".panel:first-child [data-in]", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.09 }, 0.75);
+
+      intro.play(0);
+
       const story = gsap.timeline({
         defaults: { ease: "none" },
         scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.5 },

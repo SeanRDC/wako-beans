@@ -36,6 +36,14 @@
   .js .poster .panel:not(:first-child) {
     clip-path: inset(100% 0 0 0);
   }
+
+  .js .poster .panel:first-child .ch {
+    transform: translateY(110%);
+  }
+
+  .js .poster .panel:first-child [data-in] {
+    visibility: hidden;
+  }
 }
 
 .panel-title {

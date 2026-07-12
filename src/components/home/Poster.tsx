@@ -44,6 +44,7 @@ export function Poster() {
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const panels = gsap.utils.toArray<HTMLElement>(".panel", el);
+      const bags = panels.map((p) => p.querySelector<HTMLElement>(".panel-bag"));
 
       const story = gsap.timeline({
         defaults: { ease: "none" },
@@ -53,7 +54,10 @@ export function Poster() {
       panels.forEach((panel, i) => {
         if (i === 0) return;
         const at = i - 1;
-        story.fromTo(panel, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1, ease: "power2.inOut" }, at);
+        story
+          .fromTo(panel, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1, ease: "power2.inOut" }, at)
+          .fromTo(bags[i], { yPercent: 24, rotate: 7 }, { yPercent: 0, rotate: 0, duration: 1, ease: "power2.out" }, at)
+          .to(bags[i - 1], { yPercent: -12, scale: 0.9, rotate: -4, duration: 1, ease: "power1.in" }, at);
       });
     });
 

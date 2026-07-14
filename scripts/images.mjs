@@ -49,6 +49,11 @@ for (const slug of slugs) {
   const src = join(renders, "hero", `${slug}.png`);
   await make(src, join(out, "bags", `${slug}.webp`), async (s) => (await feather(s, bag)).webp({ quality: 88, alphaQuality: 92, effort: 5 }));
   await make(src, join(out, "bags", `${slug}-sm.webp`), async (s) => (await feather(s, bag)).resize(500).webp({ quality: 84, alphaQuality: 90, effort: 5 }));
+
+  // the same bag almost straight on, for narrow screens
+  await make(join(renders, "phone", `${slug}.png`), join(out, "bags", `${slug}-phone.webp`), async (s) =>
+    (await feather(s, { side: 0.12, bottom: 0.065 })).webp({ quality: 86, alphaQuality: 92, effort: 5 }),
+  );
 }
 
 for (const kind of kinds) {

@@ -103,7 +103,9 @@ export function Poster() {
             <Title first={i === 0} />
 
             <div className="panel-bagw">
-              <img
+              <picture>
+                <source media="(max-width: 860px)" srcSet={`/images/bags/${coffee.slug}-phone.webp`} width={800} height={1200} />
+                <img
                 className="panel-bag"
                 src={`/images/bags/${coffee.slug}.webp`}
                 alt={`A 250 g bag of ${coffee.name}, ${coffee.species.toLowerCase()} coffee from ${coffee.place}`}
@@ -112,6 +114,7 @@ export function Poster() {
                 fetchPriority={i === 0 ? "high" : "low"}
                 decoding={i === 0 ? "sync" : "async"}
               />
+              </picture>
             </div>
 
             <div className="panel-alt" data-in>

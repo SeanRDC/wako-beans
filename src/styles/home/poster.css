@@ -6,6 +6,7 @@
 
 .panel {
   position: relative;
+  isolation: isolate; /* each sheet keeps its own layers, so nothing shows through the next one */
   height: 100svh;
   min-height: 560px;
   overflow: hidden;

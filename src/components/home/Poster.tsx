@@ -75,6 +75,21 @@ export function Poster() {
           .to(bags[i - 1], { yPercent: -12, scale: 0.9, rotate: -4, duration: 1, ease: "power1.in" }, at)
           .to(height, { v: coffees[i].altitude, duration: 1, ease: "power2.inOut", onUpdate: write }, at);
       });
+
+      // the bag leans a little toward the pointer
+      const wraps = gsap.utils.toArray<HTMLElement>(".panel-bagw", el);
+      const toX = wraps.map((w) => gsap.quickTo(w, "x", { duration: 0.9, ease: "power3.out" }));
+      const toR = wraps.map((w) => gsap.quickTo(w, "rotation", { duration: 0.9, ease: "power3.out" }));
+      const move = (event: PointerEvent) => {
+        if (event.pointerType !== "mouse") return;
+        const k = event.clientX / window.innerWidth - 0.5;
+        toX.forEach((fn) => fn(k * 36));
+        toR.forEach((fn) => fn(k * 3));
+      };
+      el.addEventListener("pointermove", move);
+      return () => {
+        el.removeEventListener("pointermove", move);
+      };
     });
 
     return () => mm.revert();

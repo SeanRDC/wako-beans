@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { AddToBag } from "@/components/cart/AddToBag";
 import { coffees, fieldStyle } from "@/content/coffees";
-import { formatNumber } from "@/lib/format";
+import { formatNumber, formatPeso } from "@/lib/format";
 import { gsap } from "@/lib/scroll";
 import "@/styles/home/poster.css";
 
@@ -136,6 +137,10 @@ export function Poster() {
             <p className="panel-say" data-in>
               Five coffees from five heights of the Philippines, roasted every Tuesday. Scroll down the mountain.
             </p>
+
+            <div className="panel-buy" data-in>
+              <AddToBag slugs={[coffee.slug]} label={`Add ${coffee.name} · ${formatPeso(coffee.price)}`} />
+            </div>
           </article>
         ))}
       </div>

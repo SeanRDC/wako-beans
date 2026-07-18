@@ -64,18 +64,24 @@ export function Poster() {
 
       const story = gsap.timeline({
         defaults: { ease: "none" },
-        scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.5 },
+        scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: true },
       });
-      // each sheet rises over the one before it, straight after it has settled
+      // One screen of scroll for each coffee: a sheet rises during the middle 70% of its
+      // screen and rests at either end, so every full screen shows one coffee, settled.
+      // A sheet exists only while it is on show: it appears as its wipe starts, and the
+      // one beneath is taken out as soon as it is fully covered.
       panels.forEach((panel, i) => {
         if (i === 0) return;
-        const at = i - 1;
+        const at = i - 1 + 0.15;
         story
-          .fromTo(panel, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1, ease: "power2.inOut" }, at)
-          .fromTo(bags[i], { yPercent: 24, rotate: 7 }, { yPercent: 0, rotate: 0, duration: 1, ease: "power2.out" }, at)
-          .to(bags[i - 1], { yPercent: -12, scale: 0.9, rotate: -4, duration: 1, ease: "power1.in" }, at)
-          .to(height, { v: coffees[i].altitude, duration: 1, ease: "power2.inOut", onUpdate: write }, at);
+          .set(panel, { visibility: "visible" }, at)
+          .fromTo(panel, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.7, ease: "power2.inOut" }, at)
+          .fromTo(bags[i], { yPercent: 24, rotate: 7 }, { yPercent: 0, rotate: 0, duration: 0.7, ease: "power2.out" }, at)
+          .to(bags[i - 1], { yPercent: -12, scale: 0.9, rotate: -4, duration: 0.7, ease: "power1.in" }, at)
+          .to(height, { v: coffees[i].altitude, duration: 0.7, ease: "power2.inOut", onUpdate: write }, at)
+          .set(panels[i - 1], { visibility: "hidden" }, at + 0.7);
       });
+      story.to({}, { duration: 0.15 });
 
       // the bag leans a little toward the pointer
       const wraps = gsap.utils.toArray<HTMLElement>(".panel-bagw", el);

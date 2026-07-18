@@ -17,7 +17,7 @@
 /* With script and motion, the five sheets share one pinned screen and the scroll wipes between them. */
 @media (prefers-reduced-motion: no-preference) {
   .js .poster {
-    height: 700svh;
+    height: 500svh;
   }
 
   .js .poster-stage {
@@ -36,6 +36,7 @@
 
   .js .poster .panel:not(:first-child) {
     clip-path: inset(100% 0 0 0);
+    visibility: hidden;
   }
 
   .js .poster .panel:first-child .ch {

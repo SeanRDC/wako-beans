@@ -9,6 +9,9 @@ import "@/styles/home/poster.css";
 
 const TITLE = ["Wako", "Beans"];
 
+/** The loader plays once for each visit, not every time the home page is opened again. */
+let seen = false;
+
 function Title({ first }: { first: boolean }) {
   const letters = TITLE.map((word, w) => (
     <span className="word" key={word}>
@@ -60,7 +63,45 @@ export function Poster() {
         .fromTo(bags[0], { yPercent: 22, rotate: 6 }, { yPercent: 0, rotate: 0, duration: 1.4 }, 0.25)
         .fromTo(".panel:first-child [data-in]", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.09 }, 0.75);
 
-      intro.play(0);
+      // First visit: a sheet counts up to the top of the mountain while the first bag and the
+      // fonts arrive, then lifts, and the arrival plays on a page that is ready for it.
+      const loader = el.querySelector<HTMLElement>(".loader");
+      const count = el.querySelector<HTMLElement>(".loader-n");
+      let cancelled = false;
+      if (loader && count && !seen) {
+        seen = true;
+        const first = bags[0] as HTMLImageElement | null;
+        const ready = Promise.all([
+          first?.decode ? first.decode().catch(() => {}) : Promise.resolve(),
+          document.fonts.ready,
+          new Promise((resolve) => setTimeout(resolve, 900)),
+        ]);
+        const patience = new Promise((resolve) => setTimeout(resolve, 4000));
+        const climb = { v: 0 };
+        const up = gsap.to(climb, {
+          v: coffees[0].altitude,
+          duration: 1.6,
+          ease: "power2.out",
+          onUpdate: () => {
+            count.textContent = formatNumber(climb.v);
+          },
+        });
+        Promise.race([ready, patience]).then(() => {
+          if (cancelled) return;
+          up.progress(1);
+          gsap.to(loader, {
+            clipPath: "inset(0% 0% 100% 0%)",
+            duration: 0.9,
+            ease: "power3.inOut",
+            delay: 0.15,
+            onComplete: () => gsap.set(loader, { display: "none" }),
+          });
+          intro.play(0).delay(0.5);
+        });
+      } else {
+        if (loader) gsap.set(loader, { display: "none" });
+        intro.play(0);
+      }
 
       const story = gsap.timeline({
         defaults: { ease: "none" },
@@ -95,6 +136,7 @@ export function Poster() {
       };
       el.addEventListener("pointermove", move);
       return () => {
+        cancelled = true;
         el.removeEventListener("pointermove", move);
       };
     });
@@ -104,6 +146,10 @@ export function Poster() {
 
   return (
     <section ref={root} className="poster" aria-label="The five coffees, from the highest farm to the lowest">
+      <div className="loader" aria-hidden="true">
+        <p className="loader-n display num">0</p>
+        <p>metres above sea level</p>
+      </div>
       <div className="poster-stage">
         {coffees.map((coffee, i) => (
           <article className="panel" key={coffee.slug} style={fieldStyle(coffee)} data-field data-bar="clear">

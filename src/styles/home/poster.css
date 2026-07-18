@@ -224,3 +224,29 @@
     align-self: center;
   }
 }
+
+/* the loader: only with script and motion; otherwise the page is simply there */
+.loader {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .loader {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: grid;
+    align-content: end;
+    gap: 6px;
+    padding: var(--gutter);
+    background: var(--carmine);
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  .loader-n {
+    font-size: clamp(5rem, 22vw, 22rem);
+    line-height: 0.85;
+    margin-left: -0.05em;
+  }
+}

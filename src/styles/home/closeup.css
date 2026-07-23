@@ -1,0 +1,117 @@
+/* Home 2. The close-up and its card. */
+
+.closeup {
+  --ground: var(--char);
+  --ink: var(--white);
+  position: relative;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+  background: var(--char);
+}
+
+.closeup-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.closeup-grid {
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  padding-inline: var(--gutter);
+}
+
+.closeup-card {
+  grid-column: 2;
+  min-height: 52svh;
+  padding: 28px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.closeup-card .head {
+  font-size: clamp(1.375rem, 1rem + 1.4vw, 2.25rem);
+  margin-bottom: 8px;
+}
+
+.closeup-thumb {
+  flex: 1;
+  width: 100%;
+  min-height: 150px;
+  margin-block: 12px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.closeup-thumb img {
+  height: 100%;
+  max-height: 30svh;
+  width: auto;
+  transition: transform 700ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .closeup-thumb:hover img {
+    transform: scale(1.07) rotate(-3deg);
+  }
+}
+
+@media (max-width: 1100px) {
+  .closeup-grid {
+    grid-template-columns: 1fr 1.4fr 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .closeup-grid {
+    display: flex;
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .closeup-card {
+    width: 100%;
+    min-height: 46svh;
+    display: grid;
+    grid-template-columns: 1fr 96px;
+    align-items: start;
+    align-content: start;
+    justify-items: start;
+    text-align: left;
+    padding: 20px;
+    column-gap: 16px;
+  }
+
+  .closeup-card > * {
+    grid-column: 1;
+  }
+
+  .closeup-thumb {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    min-height: 0;
+    margin: 0;
+  }
+
+  .closeup-thumb img {
+    width: 96px;
+    height: auto;
+  }
+
+  .closeup-card .button {
+    grid-column: 1 / -1;
+    align-self: end;
+    margin-top: 16px;
+  }
+}

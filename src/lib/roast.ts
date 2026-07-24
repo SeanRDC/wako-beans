@@ -36,3 +36,9 @@ export function formatLeft(ms: number) {
   if (h > 0) return `${h} h ${m} min`;
   return `${m} min`;
 }
+
+/** The coffee of the week changes with every roast, in the order of the shelf. */
+export function weekIndex(now: Date, count: number) {
+  const week = Math.floor((nextRoast(now).roast.getTime() + MANILA_OFFSET_MS) / (7 * DAY_MS));
+  return ((week % count) + count) % count;
+}

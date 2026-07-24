@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatLeft, nextRoast } from "./roast";
+import { formatLeft, nextRoast, weekIndex } from "./roast";
 
 // Manila is UTC+8 all year. 17 November 2026 is a Tuesday.
 const manila = (iso: string) => new Date(`${iso}+08:00`);
@@ -35,5 +35,18 @@ describe("formatLeft", () => {
     expect(formatLeft(5 * 3_600_000 + 7 * 60_000)).toBe("5 h 7 min");
     expect(formatLeft(42 * 60_000)).toBe("42 min");
     expect(formatLeft(-5)).toBe("0 min");
+  });
+});
+
+describe("weekIndex", () => {
+  it("moves to the next coffee each week and wraps", () => {
+    const first = weekIndex(manila("2026-11-18T12:00:00"), 5);
+    const second = weekIndex(manila("2026-11-25T12:00:00"), 5);
+    expect(second).toBe((first + 1) % 5);
+    expect(weekIndex(manila("2026-12-23T12:00:00"), 5)).toBe(first);
+  });
+
+  it("stays the same within one roast week", () => {
+    expect(weekIndex(manila("2026-11-18T00:30:00"), 5)).toBe(weekIndex(manila("2026-11-23T23:30:00"), 5));
   });
 });

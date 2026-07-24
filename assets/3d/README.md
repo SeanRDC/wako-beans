@@ -14,6 +14,7 @@ blender -b --factory-startup -P assets/3d/render.py -- --job spin     # 24 frame
 blender -b --factory-startup -P assets/3d/render.py -- --job row      # all five in a line, 2400 x 900
 blender -b --factory-startup -P assets/3d/beans.py  -- --job species  # each species' beans, 960 x 1200
 blender -b --factory-startup -P assets/3d/beans.py  -- --job bed      # a bed of mixed beans, 1920 x 1080
+blender -b --factory-startup -P assets/3d/specimen.py -- --job turn   # one bean of each species turning, 24 frames, 1200 x 800
 
 # 3. turn the renders into the site's WebP files
 node scripts/images.mjs
@@ -42,6 +43,12 @@ One HTML page, 8 px to the millimetre: front, right gusset, back, left gusset, 3
 ## The beans (`beans.py`)
 
 Each species has its own bean: arabica an oval with an S-shaped crease, robusta rounder with a straight one, excelsa a small teardrop, liberica the largest, lopsided, with a hooked tip. Every bean gets a slightly different roast from its object's random value, pale chaff in the crease, and oil on the dark roasts.
+
+## The specimens (`specimen.py`)
+
+One bean of each species for the home page's specimen plate, more detailed than the beans seen by the handful: a denser mesh, a crease whose one lip folds over the other, fine lengthwise wrinkles and small cracks in the surface, flakes of pale silverskin in the crease, a roast that darkens toward the ends and ridges, and a lengthwise grain in both colour and relief. All four share one medium roast, so the plate compares shapes.
+
+The camera is orthographic and its frame is 21 mm wide for every species, so the four sequences keep their true sizes against one another and the page can draw a ruler in millimetres under them. Each bean rolls about its long axis, so its length on the ruler never changes. `--job test` renders three views (dome, side, crease) for a quick look.
 
 ## The pictures on the site
 

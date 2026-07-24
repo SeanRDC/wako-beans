@@ -1,7 +1,7 @@
 // Turns the Blender renders into the WebP files the site serves.
 //   node scripts/images.mjs
 // Source: assets/3d/out/renders (not in git; rebuild with assets/3d/README.md).
-import { existsSync, mkdirSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
@@ -63,5 +63,14 @@ for (const kind of kinds) {
 }
 await make(join(renders, "bed.png"), join(out, "beans", "bed.webp"), async (s) => sharp(s).webp({ quality: 80, effort: 5 }));
 await make(join(renders, "row.png"), join(out, "row.webp"), async (s) => (await feather(s, { side: 0.05, bottom: 0.08 })).webp({ quality: 86, alphaQuality: 92, effort: 5 }));
+
+// the specimen plate: one bean of each species turning, every frame at the same true scale
+for (const kind of kinds) {
+  const dir = join(renders, "specimen", kind);
+  if (!existsSync(dir)) continue;
+  for (const file of readdirSync(dir).filter((f) => f.endsWith(".png"))) {
+    await make(join(dir, file), join(out, "specimen", kind, file.replace(".png", ".webp")), async (s) => sharp(s).webp({ quality: 82, alphaQuality: 90, effort: 5 }));
+  }
+}
 
 console.log(`${made} images written to public`);

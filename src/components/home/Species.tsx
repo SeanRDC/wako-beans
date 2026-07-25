@@ -1,5 +1,8 @@
-import type { CSSProperties } from "react";
+"use client";
+
+import { useEffect, useRef, type CSSProperties } from "react";
 import { species } from "@/content/home";
+import { gsap, reducedMotion, ScrollTrigger } from "@/lib/scroll";
 import "@/styles/home/species.css";
 
 /*
@@ -9,15 +12,81 @@ import "@/styles/home/species.css";
  * frame of all four was rendered by the same camera at the same distance, FRAME_MM wide, so the
  * beans keep their true sizes against one another and the ruler under them reads in millimetres.
  *
- * The four plates stack, and each shows its first frame.
+ * The four plates stack, and on a phone each bean turns as it crosses the screen. With reduced
+ * motion, or without script, the plates stack and each shows its first frame.
  */
+const FRAMES = 24;
 const FRAME_MM = 21;
 const MAX_CAFFEINE = 2.5;
 const frameSrc = (kind: string, f: number) => `/images/specimen/${kind}/${String(f).padStart(2, "0")}.webp`;
 
 export function Species() {
+  const root = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = root.current;
+    if (!el || reducedMotion()) return;
+
+    const plates = Array.from(el.querySelectorAll<HTMLElement>(".plate"));
+    const canvases = plates.map((p) => p.querySelector("canvas")!);
+    const images: HTMLImageElement[][] = species.map(() => []);
+    const drawn = species.map(() => -1);
+
+    function draw(i: number, f: number) {
+      const img = images[i][f];
+      if (!img?.complete || !img.naturalWidth || drawn[i] === f) return;
+      const c = canvases[i];
+      const ctx = c.getContext("2d");
+      if (!ctx) return;
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      drawn[i] = f;
+      plates[i].classList.add("has-frames");
+    }
+
+    // fetch the frames only when the plate is near
+    let loaded = false;
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || loaded) return;
+        loaded = true;
+        species.forEach((s, i) => {
+          for (let f = 0; f < FRAMES; f++) {
+            const img = new Image();
+            img.decoding = "async";
+            img.src = frameSrc(s.kind, f);
+            if (f === 0) img.onload = () => draw(i, 0);
+            images[i][f] = img;
+          }
+        });
+      },
+      { rootMargin: "150% 0px" },
+    );
+    near.observe(el);
+
+    const mm = gsap.matchMedia();
+
+    // narrow screens: four plates in a column, each bean turning as it crosses the screen
+    mm.add("(max-width: 899px), (max-height: 619px)", () => {
+      const triggers = plates.map((p, i) =>
+        ScrollTrigger.create({
+          trigger: p,
+          start: "top bottom",
+          end: "bottom top",
+          onUpdate: (self) => draw(i, Math.floor(self.progress * (FRAMES - 0.001))),
+        }),
+      );
+      return () => triggers.forEach((t) => t.kill());
+    });
+
+    return () => {
+      near.disconnect();
+      mm.revert();
+    };
+  }, []);
+
   return (
-    <section id="species" className="species" data-field aria-labelledby="species-title">
+    <section ref={root} id="species" className="species" data-field aria-labelledby="species-title">
       <div className="species-stage">
         <div className="species-head">
           <h2 id="species-title" className="species-title display">
@@ -32,6 +101,7 @@ export function Species() {
               <div className="plate-specimen">
                 <div className="plate-bean">
                   <img src={frameSrc(s.kind, 0)} alt={`A single roasted ${s.name.toLowerCase()} bean, at its true size against the others`} width={1200} height={800} loading="lazy" />
+                  <canvas width={1200} height={800} aria-hidden="true" />
                 </div>
                 <div className="plate-ruler" aria-hidden="true">
                   <div className="plate-ticks" />

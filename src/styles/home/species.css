@@ -37,12 +37,18 @@
   aspect-ratio: 21 / 11;
 }
 
-.plate-bean img {
+.plate-bean img,
+.plate-bean canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* once the turning frames are drawn, the still underneath steps aside */
+.plate.has-frames .plate-bean img {
+  visibility: hidden;
 }
 
 /* a millimetre ruler across the plate, and the bean's length bracketed on it */

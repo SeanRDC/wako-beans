@@ -1,3 +1,5 @@
+/** length in mm (the Blender model's, true to the species), caffeine in % of the roasted bean's weight,
+ *  grown in metres above the sea, share of the world's coffee. Figures are typical, written for the concept. */
 export const species = [
   {
     kind: "arabica",
@@ -5,6 +7,10 @@ export const species = [
     where: "In Atok and Apo",
     tile: "#ffffff",
     ink: "#9c1220",
+    length: 10.8,
+    caffeine: 1.3,
+    grown: [1000, 2000],
+    share: "6 in 10 cups",
     text: "The mountain species, and the fussiest. It needs cool air above a thousand metres, and repays it with the brightest, most floral cups we roast.",
   },
   {
@@ -13,6 +19,10 @@ export const species = [
     where: "In Kulaman",
     tile: "#f2b632",
     ink: "#1e1c1b",
+    length: 8.6,
+    caffeine: 2.4,
+    grown: [200, 1000],
+    share: "4 in 10 cups",
     text: "Round beans with a straight crease and nearly twice the caffeine. Picked ripe and washed, it turns thick and chocolatey, with the crema espresso drinkers want.",
   },
   {
@@ -21,6 +31,10 @@ export const species = [
     where: "In Amadeo",
     tile: "#b5d1c5",
     ink: "#0f3d30",
+    length: 10.0,
+    caffeine: 1.1,
+    grown: [300, 900],
+    share: "Under 1 in 100",
     text: "A small teardrop bean from very tall trees. It is a sliver of the world's coffee and tastes tart and fruity, like tamarind, even when roasted dark.",
   },
   {
@@ -29,6 +43,10 @@ export const species = [
     where: "In Lipa",
     tile: "#f1ebdf",
     ink: "#9c1220",
+    length: 14.2,
+    caffeine: 1.4,
+    grown: [0, 600],
+    share: "About 1 in 100",
     text: "The biggest bean of the four, lopsided, with a hooked tip. In Batangas it is kapeng barako: smoky, heavy and sweet like ripe jackfruit.",
   },
 ] as const;

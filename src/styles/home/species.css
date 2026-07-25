@@ -1,0 +1,156 @@
+/* Home 3. Four species: a specimen plate, one bean of each at its true size. */
+
+.species {
+  --ground: var(--blush);
+  --ink: var(--carmine);
+  position: relative;
+  background: var(--ground);
+  color: var(--char);
+}
+
+.species-title {
+  color: var(--ink);
+  font-size: var(--step-head);
+  line-height: 0.9;
+  max-width: 7ch;
+}
+
+.species-intro {
+  max-width: 34ch;
+  margin-top: 20px;
+}
+
+/* ---- one plate --------------------------------------------------------------------- */
+
+.plate {
+  --ground: var(--plate-ground);
+  --ink: var(--plate-ink);
+}
+
+.plate-specimen {
+  width: 100%;
+}
+
+/* the frames are 21 mm wide; the box crops them to the band the bean turns in */
+.plate-bean {
+  position: relative;
+  aspect-ratio: 21 / 11;
+}
+
+.plate-bean img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* a millimetre ruler across the plate, and the bean's length bracketed on it */
+.plate-ruler {
+  position: relative;
+  height: 12px;
+  margin-top: 4px;
+  color: var(--char);
+}
+
+.plate-ticks {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  background:
+    linear-gradient(to right, currentColor 1px, transparent 1px) 0 0 / calc(100% / 21) 100% repeat-x,
+    linear-gradient(currentColor, currentColor) 0 0 / 100% 1px no-repeat;
+}
+
+.plate-span {
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  height: calc(100% + 6px);
+  transform: translateX(-50%);
+  border: 2px solid var(--plate-ink);
+  border-top: 0;
+}
+
+.plate-length {
+  margin-top: 10px;
+  text-align: center;
+  font-size: var(--step-small);
+}
+
+.plate-name {
+  color: var(--plate-ink);
+  font-size: clamp(64px, 10.5vw, 190px);
+  line-height: 0.86;
+  overflow: hidden;
+}
+
+.plate-name span {
+  display: block;
+  padding-bottom: 0.04em;
+}
+
+.plate-text {
+  max-width: 36ch;
+  margin-top: 10px;
+}
+
+.plate-stats {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.plate-stats div {
+  display: grid;
+  grid-template-columns: 9.5em 1fr;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.plate-stats dt {
+  font-size: var(--step-small);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.plate-stats dd {
+  font-size: var(--step-small);
+}
+
+.plate-bar {
+  display: block;
+  height: 6px;
+  margin-top: 6px;
+  max-width: 220px;
+  background: color-mix(in srgb, var(--char) 14%, transparent);
+}
+
+.plate-bar span {
+  display: block;
+  height: 100%;
+  background: var(--plate-ink);
+}
+
+/* ---- the plates, stacked ------------------------------------------------------------- */
+
+.species .species-head {
+  padding: var(--section) var(--gutter) 48px;
+}
+
+.species .plate {
+  display: grid;
+  gap: 18px;
+  padding: 48px var(--gutter) 64px;
+  background: var(--plate-ground);
+}
+
+/* the name heads its plate */
+.species .plate-name {
+  order: -1;
+}
+
+.species .plate-specimen {
+  max-width: 640px;
+  justify-self: center;
+}

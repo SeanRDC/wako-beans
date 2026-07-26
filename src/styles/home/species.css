@@ -20,6 +20,27 @@
   margin-top: 20px;
 }
 
+/* the species, as a list beside the plate; only the pinned plate shows it */
+.species-index {
+  display: none;
+  margin-top: 28px;
+  font-family: var(--font-display);
+  font-size: var(--step-small);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.species-index li {
+  padding: 7px 0;
+  opacity: 0.38;
+  transition: opacity 300ms var(--ease-out), transform 300ms var(--ease-out);
+}
+
+.species-index li[data-on] {
+  opacity: 1;
+  color: var(--ink);
+}
+
 /* ---- one plate --------------------------------------------------------------------- */
 
 .plate {
@@ -138,13 +159,17 @@
   background: var(--plate-ink);
 }
 
-/* ---- the plates, stacked ------------------------------------------------------------- */
+/* ---- stacked: phones, reduced motion, no script ------------------------------------ */
 
-.species .species-head {
+.species:not(.is-pinned) .species-ground {
+  display: none;
+}
+
+.species:not(.is-pinned) .species-head {
   padding: var(--section) var(--gutter) 48px;
 }
 
-.species .plate {
+.species:not(.is-pinned) .plate {
   display: grid;
   gap: 18px;
   padding: 48px var(--gutter) 64px;
@@ -152,11 +177,122 @@
 }
 
 /* the name heads its plate */
-.species .plate-name {
+.species:not(.is-pinned) .plate-name {
   order: -1;
 }
 
-.species .plate-specimen {
+.species:not(.is-pinned) .plate-specimen {
   max-width: 640px;
   justify-self: center;
+}
+
+/* ---- pinned: wide screens with motion ------------------------------------------------ */
+
+.species.is-pinned {
+  height: 500svh;
+}
+
+.species.is-pinned .species-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.species-ground {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(100% 0 0 0);
+}
+
+.species.is-pinned .species-head,
+.species.is-pinned .plate {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: 1fr auto;
+  column-gap: var(--gutter);
+  padding: 104px var(--gutter) 44px;
+}
+
+.species.is-pinned .species-head {
+  z-index: 10;
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+  pointer-events: none;
+}
+
+.species.is-pinned .species-title {
+  grid-row: 1;
+}
+
+.species.is-pinned .species-intro {
+  grid-row: 2;
+}
+
+.species.is-pinned .species-head > * {
+  grid-column: 1 / span 4;
+}
+
+.species.is-pinned .species-title {
+  color: var(--ink);
+  transition: color 500ms var(--ease-out);
+}
+
+.species.is-pinned .species-intro {
+  max-width: 40ch;
+  font-size: var(--step-small);
+}
+
+/* the four, in a line at the top right; the one on the plate is in full ink */
+.species.is-pinned .species-index {
+  grid-column: 7 / span 6;
+  grid-row: 1;
+  justify-self: end;
+  align-self: start;
+  display: flex;
+  gap: 26px;
+  margin-top: 6px;
+}
+
+.species.is-pinned .plates {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* the plates are only pictures over the grounds: the bar reads its colour from the ground */
+.species.is-pinned .plate {
+  pointer-events: none;
+}
+
+.species.is-pinned .plate-specimen {
+  grid-column: 5 / span 8;
+  grid-row: 1;
+  align-self: center;
+  justify-self: center;
+  width: min(100%, (100svh - 500px) * 1.9);
+}
+
+.species.is-pinned .plate-bean {
+  will-change: transform, opacity;
+}
+
+.species.is-pinned .plate-name {
+  grid-column: 5 / span 8;
+  grid-row: 2;
+  align-self: end;
+  text-align: right;
+}
+
+.species.is-pinned .plate-facts {
+  grid-column: 1 / span 4;
+  grid-row: 2;
+  align-self: end;
+}
+
+.species.is-pinned .plate-text {
+  font-size: var(--step-small);
 }

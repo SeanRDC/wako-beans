@@ -7,7 +7,9 @@ export function Process() {
     <section id="process" className="process" aria-label="From the tree to the bag: grow, pick, dry, roast">
       {steps.map((step) => (
         <article className="step" key={step.verb} data-field data-bar="clear" data-bar-ink="#ffffff">
-          <h2 className="step-verb display">{step.verb}</h2>
+          <div className="step-track">
+            <h2 className="step-verb display">{step.verb}</h2>
+          </div>
           <p className="step-text">{step.text}</p>
         </article>
       ))}

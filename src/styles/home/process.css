@@ -14,7 +14,14 @@
   color: var(--white);
 }
 
-/* The verb is sticky only inside its own screen: it holds the centre, then leaves with it. */
+/* The verb is sticky only inside its own screen: it holds the centre, then leaves with it.
+   Its track stops short of the bottom, so it never runs into the sentence in the corner. */
+.step-track {
+  position: absolute;
+  inset: 0 0 176px 0;
+  pointer-events: none;
+}
+
 .step-verb {
   position: sticky;
   top: calc(50svh - 0.5em);
@@ -36,6 +43,10 @@
 }
 
 @media (max-width: 720px) {
+  .step-track {
+    bottom: 210px;
+  }
+
   .step-verb {
     font-size: 23vw;
   }

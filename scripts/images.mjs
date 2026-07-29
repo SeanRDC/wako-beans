@@ -1,4 +1,4 @@
-// Turns the Blender renders into the WebP files the site serves.
+// Turns the Blender renders into the WebP files the site serves (the farm film is scripts/film.mjs).
 //   node scripts/images.mjs
 // Source: assets/3d/out/renders (not in git; rebuild with assets/3d/README.md).
 import { existsSync, mkdirSync, readdirSync } from "node:fs";

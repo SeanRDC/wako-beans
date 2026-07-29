@@ -1,0 +1,28 @@
+{
+  "src": "/video/process.mp4",
+  "small": "/video/process-sm.mp4",
+  "poster": "/images/found/process.webp",
+  "duration": 26.48,
+  "chapters": [
+    {
+      "verb": "Grow",
+      "start": 0,
+      "end": 7.83
+    },
+    {
+      "verb": "Pick",
+      "start": 7.83,
+      "end": 13.93
+    },
+    {
+      "verb": "Dry",
+      "start": 13.93,
+      "end": 19.63
+    },
+    {
+      "verb": "Roast",
+      "start": 19.63,
+      "end": 26.48
+    }
+  ]
+}

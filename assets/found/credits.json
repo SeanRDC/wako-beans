@@ -1,0 +1,52 @@
+[
+  {
+    "file": "assets/found/kaffe-ystad-2024.webm",
+    "media": "video",
+    "poster": "assets/found/kaffe-ystad-2024-poster.jpg",
+    "ref": "commons:148668688",
+    "title": "Kaffe - Ystad-2024",
+    "creator": "Foto: Jonn Leffmann",
+    "creatorUrl": null,
+    "date": "2024.",
+    "license": "CC BY 3.0",
+    "licenseCode": "by",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "creditRequired": true,
+    "page": "https://commons.wikimedia.org/wiki/File:Kaffe_-_Ystad-2024.ogg",
+    "via": "Wikimedia Commons",
+    "video": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a7/Kaffe_-_Ystad-2024.ogg/Kaffe_-_Ystad-2024.ogg.1080p.vp9.webm",
+    "width": 1920,
+    "height": 1080,
+    "duration": 9,
+    "bytes": 4586943,
+    "credit": "\"Kaffe - Ystad-2024\" by Foto: Jonn Leffmann, CC BY 3.0, via Wikimedia Commons",
+    "notes": [],
+    "saved": "2026-11-17T04:43:11.263Z"
+  },
+  {
+    "file": "assets/found/film/*.mp4 (cut by scripts/film.mjs)",
+    "media": "video",
+    "ref": "commons:175907745",
+    "title": "The bean that could save coffee from climate change",
+    "creator": "Context_news",
+    "creatorUrl": null,
+    "date": "2024-02-08",
+    "license": "CC BY-SA 4.0",
+    "licenseCode": "by-sa",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "creditRequired": true,
+    "page": "https://commons.wikimedia.org/wiki/File:The_bean_that_could_save_coffee_from_climate_change.webm",
+    "via": "Wikimedia Commons",
+    "video": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/dc/The_bean_that_could_save_coffee_from_climate_change.webm/The_bean_that_could_save_coffee_from_climate_change.webm.480p.vp9.webm",
+    "width": 854,
+    "height": 480,
+    "duration": 672.4,
+    "bytes": 66945325,
+    "credit": "\"The bean that could save coffee from climate change\" by Context_news, CC BY-SA 4.0, via Wikimedia Commons",
+    "notes": [
+      "Share-alike: an altered version (recoloured, combined with other pictures) must be shared under the same licence.",
+      "Long (11:12): a loop on a page wants 5 to 20 seconds. Prefer a shorter clip, or trim one with ffmpeg if it is installed."
+    ],
+    "saved": "2026-11-17T10:27:28.298Z"
+  }
+]

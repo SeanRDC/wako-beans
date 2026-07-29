@@ -13,3 +13,6 @@ next-env.d.ts
 CLAUDE.md
 assets/3d/out
 assets/3d/**/__pycache__
+
+# the farm film's cut shots: scripts/film.mjs fetches them again
+assets/found/film

@@ -1,8 +1,37 @@
-/* Home 4. From tree to roaster, one verb to a screen. */
+/* Home 4. One film from tree to roaster, played by the scroll, with one verb at a time over it. */
 
 .process {
   position: relative;
   background: var(--char);
+}
+
+/* the film holds the screen for the whole section */
+.process-stage {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--char);
+}
+
+.process-film {
+  position: absolute;
+  inset: 0;
+}
+
+.process-film video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.68) saturate(0.95);
+}
+
+/* the verb screens run over the film, starting level with it */
+.process-steps {
+  position: relative;
+  z-index: 1;
+  margin-top: -100svh;
 }
 
 .step {

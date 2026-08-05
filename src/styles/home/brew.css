@@ -1,0 +1,82 @@
+/* Home 5. Pick your brewer. */
+
+.brew {
+  --ground: var(--white);
+  --ink: var(--char);
+  --soft: #5f5a57;
+  --button: var(--char);
+  --button-ink: var(--white);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gutter);
+  padding: var(--section) var(--gutter);
+}
+
+.brew-main {
+  grid-column: 7 / span 5;
+}
+
+.brew-main .head {
+  margin-bottom: 48px;
+}
+
+.brew-name {
+  width: 100%;
+  min-height: 58px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  font-size: var(--step-lead);
+  font-weight: 500;
+  color: var(--soft);
+  transition: color var(--t-hover) ease, transform 420ms var(--ease-out);
+}
+
+.brew-meta {
+  font-size: var(--step-small);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.brew-row[data-on="true"] .brew-name {
+  color: var(--ink);
+  transform: translateX(14px);
+}
+
+.brew-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 520ms var(--ease-out);
+}
+
+.brew-more > div {
+  overflow: hidden;
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  padding-left: 14px;
+  opacity: 0;
+  visibility: hidden; /* a closed recipe is gone, not just faded, once it has folded away */
+  transition: opacity 320ms ease, visibility 0s linear 520ms;
+}
+
+.brew-row[data-on="true"] .brew-more {
+  grid-template-rows: 1fr;
+}
+
+.brew-row[data-on="true"] .brew-more > div {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+  padding-bottom: 28px;
+}
+
+.brew-more p {
+  max-width: 46ch;
+}
+
+.brew-fact {
+  color: var(--soft);
+}

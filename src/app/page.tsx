@@ -1,3 +1,4 @@
+import { Brew } from "@/components/home/Brew";
 import { Closeup } from "@/components/home/Closeup";
 import { Poster } from "@/components/home/Poster";
 import { Process } from "@/components/home/Process";
@@ -10,6 +11,7 @@ export default function Home() {
       <Closeup />
       <Species />
       <Process />
+      <Brew />
     </>
   );
 }

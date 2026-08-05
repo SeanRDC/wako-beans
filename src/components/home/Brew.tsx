@@ -2,17 +2,33 @@
 
 import { useState } from "react";
 import { brews } from "@/content/brew";
+import { coffees } from "@/content/coffees";
 import "@/styles/home/brew.css";
 
 /**
- * Pick a brewer: the row opens with its recipe.
+ * Pick a brewer: the row opens with its recipe, and the bag beside it changes to the
+ * coffee we would brew that way.
  */
 export function Brew() {
   const [open, setOpen] = useState(0);
 
+  const brew = brews[open];
 
   return (
     <section id="brew" className="brew field" data-field aria-labelledby="brew-title">
+      <div className="brew-side">
+        <div className="brew-frame">
+          {coffees.map((coffee) => {
+            const on = coffee.slug === brew.coffee;
+            return (
+              <div className="brew-tile" key={coffee.slug} data-on={on} style={{ background: coffee.colors.ground }} aria-hidden={!on}>
+                <img src={`/images/bags/${coffee.slug}.webp`} alt={on ? `The ${coffee.name} bag` : ""} width={1000} height={1500} loading="lazy" />
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
       <div className="brew-main">
         <h2 id="brew-title" className="head">
           Pick your brewer

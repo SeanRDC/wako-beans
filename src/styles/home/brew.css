@@ -12,6 +12,44 @@
   padding: var(--section) var(--gutter);
 }
 
+.brew-side {
+  grid-column: 1 / span 5;
+}
+
+.brew-frame {
+  position: sticky;
+  top: 12vh;
+  width: min(34vw, 76svh * 0.8);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--char);
+}
+
+.brew-tile {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 700ms var(--ease-in-out);
+}
+
+.brew-tile img {
+  height: 108%;
+  width: auto;
+  transform: translateY(14%) rotate(6deg);
+  transition: transform 900ms var(--ease-out);
+}
+
+.brew-tile[data-on="true"] {
+  z-index: 1;
+  clip-path: inset(0 0 0 0);
+}
+
+.brew-tile[data-on="true"] img {
+  transform: none;
+}
+
 .brew-main {
   grid-column: 7 / span 5;
 }

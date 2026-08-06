@@ -125,3 +125,12 @@
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
+
+
+/* the cups stepper beside the dose it works out */
+.brew-calc {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+}

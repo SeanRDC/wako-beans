@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { brews } from "@/content/brew";
 import { coffees } from "@/content/coffees";
 import "@/styles/home/brew.css";
@@ -8,14 +8,45 @@ import "@/styles/home/brew.css";
 /**
  * Pick a brewer: the row opens with its recipe, the bag beside it changes to the
  * coffee we would brew that way, and the cups stepper works out the dose.
+ *
+ * `active` is the highlighted row and the bag beside the list; `open` is the row whose recipe
+ * is showing. With a mouse they move together. On a phone the row nearest the middle of the
+ * screen becomes active as you scroll, which changes only the bag and the highlight, so nothing
+ * on the page moves under the thumb; a recipe opens when its row is tapped.
  */
 export function Brew() {
+  const [active, setActive] = useState(0);
   const [open, setOpen] = useState(0);
   const [cups, setCups] = useState(2);
+  const list = useRef<HTMLUListElement>(null);
+  const hovering = useRef(false);
 
-  const brew = brews[open];
-  const water = brew.cup * cups;
-  const dose = Math.round((water / brew.ratio) * 10) / 10;
+  const choose = (i: number) => {
+    setActive(i);
+    setOpen(i);
+  };
+
+  // On a phone there is no hover: the row nearest the middle of the screen is the active one.
+  useEffect(() => {
+    const el = list.current;
+    if (!el || window.matchMedia("(hover: hover)").matches) return;
+    const rows = Array.from(el.querySelectorAll<HTMLElement>(".brew-row"));
+    const seen = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && !hovering.current) setActive(rows.indexOf(entry.target as HTMLElement));
+        }
+      },
+      { rootMargin: "-48% 0px -48% 0px" },
+    );
+    rows.forEach((row) => seen.observe(row));
+    return () => seen.disconnect();
+  }, []);
+
+  const brew = brews[active];
+  const recipe = brews[open];
+  const water = recipe.cup * cups;
+  const dose = Math.round((water / recipe.ratio) * 10) / 10;
 
   return (
     <section id="brew" className="brew field" data-field aria-labelledby="brew-title">
@@ -36,19 +67,19 @@ export function Brew() {
         <h2 id="brew-title" className="head">
           Pick your brewer
         </h2>
-        <ul className="brew-list">
+        <ul ref={list} className="brew-list">
           {brews.map((b, i) => {
             const on = i === open;
             return (
-              <li className="brew-row" key={b.id} data-on={on} data-reveal style={{ "--i": i } as React.CSSProperties}>
+              <li className="brew-row" key={b.id} data-on={on} data-active={i === active} data-reveal style={{ "--i": i } as React.CSSProperties}>
                 <button
                   type="button"
                   className="brew-name"
                   aria-expanded={on}
                   aria-controls={`brew-${b.id}`}
-                  onMouseEnter={() => setOpen(i)}
-                  onFocus={() => setOpen(i)}
-                  onClick={() => setOpen(i)}
+                  onMouseEnter={() => choose(i)}
+                  onFocus={() => choose(i)}
+                  onClick={() => choose(i)}
                 >
                   <span>{b.name}</span>
                   <span className="brew-meta num">

@@ -78,7 +78,7 @@
   white-space: nowrap;
 }
 
-.brew-row[data-on="true"] .brew-name {
+.brew-row[data-active="true"] .brew-name {
   color: var(--ink);
   transform: translateX(14px);
 }
@@ -117,4 +117,43 @@
 
 .brew-fact {
   color: var(--soft);
+}
+
+@media (max-width: 860px) {
+  .brew {
+    display: block;
+    padding-top: 0;
+  }
+
+  .brew-side {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    margin-inline: calc(var(--gutter) * -1);
+  }
+
+  .brew-frame {
+    position: relative;
+    top: 0;
+    width: 100%;
+    height: 38svh;
+    aspect-ratio: auto;
+  }
+
+  .brew-tile img {
+    top: 0;
+    height: 190%;
+  }
+
+  .brew-tile[data-on="true"] img {
+    transform: translate(-50%, -24%);
+  }
+
+  .brew-main {
+    padding-top: 40px;
+  }
+
+  .brew-main .head {
+    margin-bottom: 24px;
+  }
 }

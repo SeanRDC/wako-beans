@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import film from "@/content/film.json";
 import { steps } from "@/content/home";
-import { reducedMotion, ScrollTrigger } from "@/lib/scroll";
+import { gsap, reducedMotion, ScrollTrigger } from "@/lib/scroll";
 import "@/styles/home/process.css";
 
 /*
@@ -16,6 +16,9 @@ import "@/styles/home/process.css";
  * maps to film time piecewise:
  *
  *   0 → Grow starts   1 → Pick   2 → Dry   3 → Roast   4 → the last frame
+ *
+ * After the four screens a tail of 1.5 screens keeps the last frame pinned while the brewer
+ * section, pulled up over it, rises like a sheet; the frame darkens and sinks back as it goes.
  */
 const KNOTS = [0, 1, 2, 3, 4];
 const TIMES = [0, ...film.chapters.slice(1).map((c) => c.start), film.duration - 0.05];
@@ -80,10 +83,28 @@ export function Process() {
     });
     frame = requestAnimationFrame(follow);
 
+    // the brewer rises over the last frame: the frame darkens and sinks back
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const next = el.nextElementSibling;
+      if (!next) return;
+      gsap.fromTo(
+        el.querySelector(".process-film"),
+        { scale: 1 },
+        { scale: 0.92, ease: "none", scrollTrigger: { trigger: next, start: "top bottom", end: "top top", scrub: true } },
+      );
+      gsap.fromTo(
+        el.querySelector(".process-dusk"),
+        { opacity: 0 },
+        { opacity: 1, ease: "none", scrollTrigger: { trigger: next, start: "top bottom", end: "top top", scrub: true } },
+      );
+    });
+
     return () => {
       near.disconnect();
       cancelAnimationFrame(frame);
       trigger.kill();
+      mm.revert();
     };
   }, []);
 
@@ -93,6 +114,7 @@ export function Process() {
         <div className="process-film">
           <video ref={video} poster={film.poster} muted playsInline preload="none" disablePictureInPicture />
         </div>
+        <div className="process-dusk" />
       </div>
 
       <div className="process-steps">
@@ -107,6 +129,7 @@ export function Process() {
             </p>
           </article>
         ))}
+        <div className="process-tail" />
       </div>
     </section>
   );

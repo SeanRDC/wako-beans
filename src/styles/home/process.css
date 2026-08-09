@@ -18,6 +18,7 @@
 .process-film {
   position: absolute;
   inset: 0;
+  will-change: transform;
 }
 
 .process-film video {
@@ -25,6 +26,15 @@
   height: 100%;
   object-fit: cover;
   filter: brightness(0.68) saturate(0.95);
+}
+
+/* the frame darkens as the brewer rises over it */
+.process-dusk {
+  position: absolute;
+  inset: 0;
+  background: var(--char);
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* the verb screens run over the film, starting level with it */
@@ -69,6 +79,17 @@
   padding: 22px var(--gutter) 26px;
   background: var(--char);
   line-height: 1.45;
+}
+
+/* after Roast the last frame stays pinned while the brewer comes up over it */
+.process-tail {
+  height: 150svh;
+}
+
+.process + .brew {
+  position: relative;
+  z-index: 2;
+  margin-top: -100svh;
 }
 
 @media (max-width: 720px) {

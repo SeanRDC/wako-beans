@@ -49,6 +49,8 @@
   column-gap: var(--gutter);
   padding: clamp(28px, 4vw, 56px);
   background: var(--ground);
+  transform-origin: 50% 0;
+  will-change: transform;
 }
 
 .card-q {
@@ -93,6 +95,15 @@
   bottom: -6%;
   width: 62%;
   height: auto;
+  pointer-events: none;
+}
+
+.card-dusk {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: var(--char);
+  opacity: 0;
   pointer-events: none;
 }
 

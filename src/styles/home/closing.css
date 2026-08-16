@@ -19,6 +19,7 @@
   width: 112%;
   max-width: none;
   margin-left: -6%;
+  will-change: transform;
 }
 
 .closing .head {

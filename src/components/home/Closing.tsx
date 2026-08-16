@@ -1,6 +1,10 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import { AddToBag } from "@/components/cart/AddToBag";
 import { coffees } from "@/content/coffees";
 import { formatPeso } from "@/lib/format";
+import { gsap } from "@/lib/scroll";
 import { RoastClock } from "./RoastClock";
 import "@/styles/home/closing.css";
 
@@ -8,8 +12,24 @@ const setPrice = coffees.reduce((sum, c) => sum + c.price, 0);
 
 /** The last picture: all five in a row, stepping down, and one button for the whole shelf. */
 export function Closing() {
+  const root = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.fromTo(
+        el.querySelector(".closing-img"),
+        { xPercent: -5, scale: 1.06 },
+        { xPercent: 0, scale: 1, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "center center", scrub: 0.6 } },
+      );
+    });
+    return () => mm.revert();
+  }, []);
+
   return (
-    <section className="closing field" data-field aria-labelledby="closing-title">
+    <section ref={root} className="closing field" data-field aria-labelledby="closing-title">
       <div className="closing-media">
         <img
           className="closing-img"

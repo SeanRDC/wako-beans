@@ -1,0 +1,64 @@
+/* Home 7. The whole hill. */
+
+.closing {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gutter);
+  row-gap: clamp(40px, 5vw, 72px);
+  align-items: start;
+  padding: var(--section) var(--gutter) 8svh;
+  overflow: hidden;
+}
+
+.closing-media {
+  grid-column: 1 / -1;
+}
+
+.closing-img {
+  width: 112%;
+  max-width: none;
+  margin-left: -6%;
+}
+
+.closing .head {
+  grid-column: 1 / span 7;
+}
+
+.closing-text {
+  grid-column: 8 / span 5;
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+  max-width: 44ch;
+}
+
+.closing-text strong {
+  font-weight: 500;
+}
+
+@media (max-width: 860px) {
+  .closing {
+    display: block;
+    padding-top: 72px;
+  }
+
+  .closing-media {
+    margin-bottom: 40px;
+    overflow: hidden;
+  }
+
+  .closing-img {
+    width: 140%;
+    max-width: none;
+    margin-left: -20%;
+  }
+
+  .closing .head {
+    margin-bottom: 24px;
+  }
+
+  .closing-text .button {
+    width: 100%;
+  }
+}

@@ -40,8 +40,13 @@ export function Closing() {
           loading="lazy"
         />
       </div>
-      <h2 id="closing-title" className="head">
-        Take the whole hill
+      <h2 id="closing-title" className="head lines" data-lines>
+        <span className="l">
+          <span>Take the</span>
+        </span>
+        <span className="l">
+          <span style={{ "--i": 1 } as React.CSSProperties}>whole hill</span>
+        </span>
       </h2>
       <div className="closing-text">
         <p data-reveal>

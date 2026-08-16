@@ -30,3 +30,27 @@
     clip-path: inset(0 0 0 0);
   }
 }
+
+/* masked lines: each line rises from behind its own baseline */
+.lines .l {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.lines .l > span {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .lines[data-lines] .l > span {
+    transform: translateY(108%);
+    transition: transform 1000ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 110ms);
+  }
+
+  .js .lines[data-lines].is-in .l > span {
+    transform: none;
+  }
+}

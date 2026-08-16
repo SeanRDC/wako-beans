@@ -64,8 +64,10 @@ export function Brew() {
       </div>
 
       <div className="brew-main">
-        <h2 id="brew-title" className="head">
-          Pick your brewer
+        <h2 id="brew-title" className="head lines" data-lines>
+          <span className="l">
+            <span>Pick your brewer</span>
+          </span>
         </h2>
         <ul ref={list} className="brew-list">
           {brews.map((b, i) => {

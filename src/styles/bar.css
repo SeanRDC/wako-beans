@@ -24,7 +24,7 @@
 .bar-mark {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.0625rem;
+  font-size: var(--step-small);
   letter-spacing: -0.03em;
   text-transform: uppercase;
   line-height: 1;
@@ -36,14 +36,14 @@
   align-items: center;
   gap: clamp(16px, 2.4vw, 36px);
   font-weight: 500;
-  font-size: 1rem;
+  font-size: var(--step-small);
 }
 
 .bar-links a,
 .bar-bag {
   padding-block: 12px;
   font-weight: 500;
-  font-size: 1rem;
+  font-size: var(--step-small);
 }
 
 .bar-bag {

@@ -15,7 +15,7 @@
 }
 
 .stack-title {
-  font-size: clamp(2.25rem, 1.3rem + 3.8vw, 4.75rem);
+  font-size: var(--step-head);
   line-height: 0.92;
 }
 

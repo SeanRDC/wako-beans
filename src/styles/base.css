@@ -20,7 +20,8 @@
   --font-display: var(--font-unbounded), "Arial Black", sans-serif;
   --font-text: var(--font-onest), system-ui, sans-serif;
 
-  --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --step-small: 0.9375rem;
+  --step-sub: clamp(1.5rem, 1rem + 1.7vw, 2.5rem);
   --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
   --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
   --step-head: clamp(2rem, 1.3rem + 3.2vw, 4rem);

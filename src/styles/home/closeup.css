@@ -41,7 +41,7 @@
 }
 
 .closeup-card .head {
-  font-size: clamp(1.375rem, 1rem + 1.4vw, 2.25rem);
+  font-size: var(--step-sub);
   margin-bottom: 8px;
 }
 

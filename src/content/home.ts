@@ -41,7 +41,7 @@ export const species = [
     kind: "liberica",
     name: "Liberica",
     where: "In Lipa",
-    tile: "#f1ebdf",
+    tile: "#f4a6ad",
     ink: "#9c1220",
     length: 14.2,
     caffeine: 1.4,

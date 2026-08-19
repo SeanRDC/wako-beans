@@ -1,0 +1,74 @@
+import { beforeEach, describe, expect, it } from "vitest";
+import { FREE_SHIPPING_FROM, lineKey, MAX_QTY, SHIPPING, totals, useCart, type Line } from "./cart";
+
+const atok: Line = { slug: "atok", size: "250", grind: "whole", qty: 1 };
+
+beforeEach(() => useCart.setState({ lines: [], open: false }));
+
+describe("the bag", () => {
+  it("adds a new line", () => {
+    useCart.getState().add(atok);
+    expect(useCart.getState().lines).toEqual([atok]);
+  });
+
+  it("stacks the same coffee, size and grind into one line", () => {
+    useCart.getState().add(atok);
+    useCart.getState().add({ ...atok, qty: 2 });
+    expect(useCart.getState().lines).toEqual([{ ...atok, qty: 3 }]);
+  });
+
+  it("keeps a different grind as its own line", () => {
+    useCart.getState().add(atok);
+    useCart.getState().add({ ...atok, grind: "filter" });
+    expect(useCart.getState().lines).toHaveLength(2);
+  });
+
+  it("never holds more than the limit of one line", () => {
+    useCart.getState().add({ ...atok, qty: MAX_QTY });
+    useCart.getState().add({ ...atok, qty: 5 });
+    expect(useCart.getState().lines[0].qty).toBe(MAX_QTY);
+  });
+
+  it("removes a line when its quantity reaches zero", () => {
+    useCart.getState().add(atok);
+    useCart.getState().setQty(lineKey(atok), 0);
+    expect(useCart.getState().lines).toEqual([]);
+  });
+
+  it("removes and clears", () => {
+    useCart.getState().add(atok);
+    useCart.getState().add({ ...atok, slug: "lipa" });
+    useCart.getState().remove(lineKey(atok));
+    expect(useCart.getState().lines.map((l) => l.slug)).toEqual(["lipa"]);
+    useCart.getState().clear();
+    expect(useCart.getState().lines).toEqual([]);
+  });
+});
+
+describe("totals", () => {
+  it("is all zeros for an empty bag, with no shipping", () => {
+    expect(totals([])).toEqual({ subtotal: 0, count: 0, shipping: 0, total: 0 });
+  });
+
+  it("charges shipping under the free-shipping line", () => {
+    const t = totals([atok]);
+    expect(t.subtotal).toBe(520);
+    expect(t.shipping).toBe(SHIPPING);
+    expect(t.total).toBe(520 + SHIPPING);
+  });
+
+  it("ships free from the line upward", () => {
+    const t = totals([{ ...atok, qty: 3 }]);
+    expect(t.subtotal).toBeGreaterThanOrEqual(FREE_SHIPPING_FROM);
+    expect(t.shipping).toBe(0);
+  });
+
+  it("prices larger bags by their own size", () => {
+    expect(totals([{ ...atok, size: "500" }]).subtotal).toBe(990);
+    expect(totals([{ ...atok, size: "1000" }]).subtotal).toBe(1870);
+  });
+
+  it("ignores a coffee that no longer exists", () => {
+    expect(totals([{ ...atok, slug: "gone" }]).count).toBe(0);
+  });
+});

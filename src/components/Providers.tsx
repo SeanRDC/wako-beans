@@ -4,13 +4,17 @@ import { usePathname } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 import { ScrollTrigger, scrollToTop, startScroll } from "@/lib/scroll";
 import { arrive } from "@/lib/transition";
+import { useCart } from "@/store/cart";
 import "@/styles/reveal.css";
 
-/** Everything that has to start once in the browser: smooth scroll and reveals. */
+/** Everything that has to start once in the browser: smooth scroll, the saved bag, reveals. */
 export function Providers({ children }: { children: ReactNode }) {
   const pathname = usePathname();
 
-  useEffect(() => startScroll(), []);
+  useEffect(() => {
+    void useCart.persist.rehydrate();
+    return startScroll();
+  }, []);
 
   // each page: start at the top, let the sheet leave, and watch its parts come into view
   useEffect(() => {

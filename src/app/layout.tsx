@@ -14,7 +14,9 @@ const unbounded = Unbounded({ subsets: ["latin"], weight: ["800"], variable: "--
 const onest = Onest({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-onest", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Wako Beans",
+  title: { default: "Wako Beans — five Philippine coffees, roasted every Tuesday", template: "%s — Wako Beans" },
+  description:
+    "Five bags from five heights of the Philippines, covering all four coffee species: arabica, robusta, excelsa and liberica. A portfolio concept by Sean Rhani Dela Cruz.",
 };
 
 export const viewport: Viewport = {

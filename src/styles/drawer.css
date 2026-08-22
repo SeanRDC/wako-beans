@@ -118,6 +118,16 @@
   color: var(--soft);
 }
 
+.line-remove {
+  justify-self: end;
+  align-self: center;
+  font-size: var(--step-small);
+  color: var(--soft);
+  padding: 10px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .drawer-foot {
   padding: 20px 24px 24px;
   background: #f0eeec;

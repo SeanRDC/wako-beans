@@ -13,6 +13,8 @@ export function Drawer() {
   const open = useCart((s) => s.open);
   const lines = useCart((s) => s.lines);
   const setOpen = useCart((s) => s.setOpen);
+  const setQty = useCart((s) => s.setQty);
+  const remove = useCart((s) => s.remove);
   const pathname = usePathname();
 
   // a new page closes the drawer
@@ -43,8 +45,9 @@ export function Drawer() {
             lines.map((line) => {
               const coffee = coffeeBySlug(line.slug);
               if (!coffee) return null;
+              const key = lineKey(line);
               return (
-                <div className="line" key={lineKey(line)}>
+                <div className="line" key={key}>
                   <div className="line-tile" style={{ "--tile": coffee.colors.ground } as React.CSSProperties}>
                     <img src={`/images/bags/${coffee.slug}-sm.webp`} alt="" width={500} height={750} loading="lazy" />
                   </div>
@@ -52,8 +55,20 @@ export function Drawer() {
                     <p className="line-name">{coffee.name}</p>
                     <p className="num">{formatPeso(linePrice(line))}</p>
                     <p className="line-meta">
-                      {line.qty} × {sizeLabel(line.size)}, {grindLabel(line.grind).toLowerCase()}
+                      {sizeLabel(line.size)}, {grindLabel(line.grind).toLowerCase()}
                     </p>
+                    <div className="stepper">
+                      <button type="button" onClick={() => setQty(key, line.qty - 1)} aria-label={`One fewer ${coffee.name}`}>
+                        −
+                      </button>
+                      <output aria-label="Quantity">{line.qty}</output>
+                      <button type="button" onClick={() => setQty(key, line.qty + 1)} aria-label={`One more ${coffee.name}`}>
+                        +
+                      </button>
+                    </div>
+                    <button type="button" className="line-remove" onClick={() => remove(key)} aria-label={`Remove ${coffee.name}`}>
+                      Remove
+                    </button>
                   </div>
                 </div>
               );

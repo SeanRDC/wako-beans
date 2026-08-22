@@ -1,0 +1,126 @@
+/* The bag drawer. */
+
+.drawer-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgb(18 16 15 / 0.62);
+  opacity: 0;
+  transition: opacity 320ms ease;
+}
+
+.drawer-veil[data-open="true"] {
+  opacity: 1;
+}
+
+.drawer {
+  --ground: var(--white);
+  --ink: var(--char);
+  --soft: #5f5a57;
+  --button: var(--carmine);
+  --button-ink: var(--white);
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 61;
+  width: min(480px, 100vw);
+  display: flex;
+  flex-direction: column;
+  background: var(--ground);
+  color: var(--ink);
+  transform: translateX(100%);
+  transition: transform 520ms var(--ease-out);
+}
+
+.drawer[data-open="true"] {
+  transform: none;
+}
+
+.drawer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+}
+
+.drawer-top h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  font-size: var(--step-lead);
+  line-height: 1;
+}
+
+.drawer-close {
+  padding: 12px 0 12px 12px;
+  font-weight: 500;
+}
+
+.drawer-lines {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 24px 24px;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.drawer-empty {
+  padding: 48px 0;
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.line-tile {
+  background: var(--tile);
+  aspect-ratio: 4 / 5;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.line-tile img {
+  width: 92%;
+  transform: translateY(4%);
+}
+
+.line-body {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: space-between;
+  gap: 8px;
+  padding-block: 2px;
+}
+
+.line-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  font-size: var(--step-lead);
+  line-height: 1;
+}
+
+.line-meta {
+  grid-column: 1 / -1;
+  font-size: var(--step-small);
+  color: var(--soft);
+}
+
+.drawer-foot {
+  padding: 20px 24px 24px;
+  background: #f0eeec;
+  display: grid;
+  gap: 14px;
+}

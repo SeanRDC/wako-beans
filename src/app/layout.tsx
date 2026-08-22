@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Onest, Unbounded } from "next/font/google";
 import type { ReactNode } from "react";
 import { Bar } from "@/components/Bar";
+import { Drawer } from "@/components/cart/Drawer";
 import { Foot } from "@/components/Foot";
 import { Providers } from "@/components/Providers";
 import "@/styles/base.css";
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Bar />
           <main id="main">{children}</main>
           <Foot />
+          <Drawer />
         </Providers>
         <div className="sheet" aria-hidden="true" />
       </body>

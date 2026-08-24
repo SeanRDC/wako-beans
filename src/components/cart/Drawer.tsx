@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { coffeeBySlug, grindLabel, sizeLabel } from "@/content/coffees";
 import { formatPeso } from "@/lib/format";
-import { lineKey, linePrice, useCart } from "@/store/cart";
+import { lineKey, linePrice, totals, useCart } from "@/store/cart";
 import { TLink } from "../TLink";
 import "@/styles/drawer.css";
 
@@ -16,6 +16,7 @@ export function Drawer() {
   const setQty = useCart((s) => s.setQty);
   const remove = useCart((s) => s.remove);
   const pathname = usePathname();
+  const { subtotal, shipping, total, count } = totals(lines);
 
   // a new page closes the drawer
   useEffect(() => {
@@ -75,6 +76,26 @@ export function Drawer() {
             })
           )}
         </div>
+
+        {count > 0 && (
+          <div className="drawer-foot">
+            <div className="sum">
+              <span>Subtotal</span>
+              <span className="num">{formatPeso(subtotal)}</span>
+            </div>
+            <div className="sum">
+              <span>Shipping</span>
+              <span className="num">{shipping ? formatPeso(shipping) : "Free"}</span>
+            </div>
+            <div className="sum sum--total">
+              <span>Total</span>
+              <span className="num">{formatPeso(total)}</span>
+            </div>
+            <TLink href="/checkout" className="button button--wide" sheet="#9c1220">
+              Check out
+            </TLink>
+          </div>
+        )}
       </div>
     </>
   );

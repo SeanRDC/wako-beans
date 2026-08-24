@@ -1,4 +1,4 @@
-/* Buttons and text links. */
+/* Buttons, links, the quantity stepper and the rows of a sum: the controls every page shares. */
 
 .button {
   position: relative;
@@ -124,6 +124,19 @@
   text-align: center;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
+}
+
+
+/* a label on the left, an amount on the right */
+.sum {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sum--total {
+  font-weight: 500;
+  font-size: var(--step-lead);
 }
 
 

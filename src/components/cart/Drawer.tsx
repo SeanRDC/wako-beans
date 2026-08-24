@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { coffeeBySlug, grindLabel, sizeLabel } from "@/content/coffees";
 import { formatPeso } from "@/lib/format";
-import { lineKey, linePrice, totals, useCart } from "@/store/cart";
+import { FREE_SHIPPING_FROM, lineKey, linePrice, totals, useCart } from "@/store/cart";
 import { TLink } from "../TLink";
 import "@/styles/drawer.css";
 
@@ -17,6 +17,7 @@ export function Drawer() {
   const remove = useCart((s) => s.remove);
   const pathname = usePathname();
   const { subtotal, shipping, total, count } = totals(lines);
+  const toFree = Math.max(0, FREE_SHIPPING_FROM - subtotal);
 
   // a new page closes the drawer
   useEffect(() => {
@@ -79,6 +80,10 @@ export function Drawer() {
 
         {count > 0 && (
           <div className="drawer-foot">
+            <p className="small">{toFree > 0 ? `Add ${formatPeso(toFree)} more and shipping is free.` : "Shipping is free on this order."}</p>
+            <div className="ship-meter" aria-hidden="true">
+              <i style={{ "--p": Math.min(1, subtotal / FREE_SHIPPING_FROM) } as React.CSSProperties} />
+            </div>
             <div className="sum">
               <span>Subtotal</span>
               <span className="num">{formatPeso(subtotal)}</span>

@@ -134,3 +134,18 @@
   display: grid;
   gap: 14px;
 }
+
+.ship-meter {
+  height: 8px;
+  background: #dcd8d5;
+  overflow: hidden;
+}
+
+.ship-meter i {
+  display: block;
+  height: 100%;
+  background: var(--carmine);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--p, 0));
+  transition: transform 600ms var(--ease-out);
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import type { GrindId, SizeId } from "@/content/coffees";
 import { useCart } from "@/store/cart";
 
@@ -12,17 +13,26 @@ type Props = {
   className?: string;
 };
 
-/** Puts one or more bags in the bag. */
+/** Puts one or more bags in the bag, says so, and opens the drawer. */
 export function AddToBag({ slugs, size = "250", grind = "whole", qty = 1, label, className = "button" }: Props) {
   const add = useCart((s) => s.add);
+  const setOpen = useCart((s) => s.setOpen);
+  const [added, setAdded] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   function click() {
     for (const slug of slugs) add({ slug, size, grind, qty });
+    setAdded(true);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setAdded(false), 1600);
+    setTimeout(() => setOpen(true), 260);
   }
 
   return (
     <button type="button" className={className} onClick={click}>
-      <span>{label}</span>
+      <span aria-live="polite">{added ? "In your bag" : label}</span>
     </button>
   );
 }

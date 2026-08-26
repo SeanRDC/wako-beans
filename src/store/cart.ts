@@ -2,7 +2,7 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { coffeeBySlug, priceOf, type GrindId, type SizeId } from "@/content/coffees";
+import { coffeeBySlug, coffees, priceOf, type GrindId, type SizeId } from "@/content/coffees";
 
 export type Line = { slug: string; size: SizeId; grind: GrindId; qty: number };
 
@@ -11,6 +11,8 @@ export const lineKey = (l: Pick<Line, "slug" | "size" | "grind">) => `${l.slug}:
 export const FREE_SHIPPING_FROM = 1500;
 export const SHIPPING = 120;
 export const MAX_QTY = 12;
+/** One 250 g bag of each of the five is "the whole hill": this much comes off each set. */
+export const SET_OFF = 240;
 
 export function linePrice(line: Line) {
   const coffee = coffeeBySlug(line.slug);
@@ -61,6 +63,13 @@ export const useCart = create<CartState>()(
   ),
 );
 
+/** How many complete sets of five are in the bag: the fewest 250 g bags of any one coffee. */
+export function setsIn(lines: Line[]) {
+  return Math.min(
+    ...coffees.map((coffee) => lines.filter((l) => l.slug === coffee.slug && l.size === "250").reduce((sum, l) => sum + l.qty, 0)),
+  );
+}
+
 export function totals(lines: Line[]) {
   let subtotal = 0;
   let count = 0;
@@ -69,6 +78,8 @@ export function totals(lines: Line[]) {
     subtotal += linePrice(line);
     count += line.qty;
   }
-  const shipping = count === 0 || subtotal >= FREE_SHIPPING_FROM ? 0 : SHIPPING;
-  return { subtotal, count, shipping, total: subtotal + shipping };
+  const discount = setsIn(lines) * SET_OFF;
+  const goods = subtotal - discount;
+  const shipping = count === 0 || goods >= FREE_SHIPPING_FROM ? 0 : SHIPPING;
+  return { subtotal, count, discount, shipping, total: goods + shipping };
 }

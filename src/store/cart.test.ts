@@ -47,7 +47,7 @@ describe("the bag", () => {
 
 describe("totals", () => {
   it("is all zeros for an empty bag, with no shipping", () => {
-    expect(totals([])).toEqual({ subtotal: 0, count: 0, shipping: 0, total: 0 });
+    expect(totals([])).toEqual({ subtotal: 0, count: 0, discount: 0, shipping: 0, total: 0 });
   });
 
   it("charges shipping under the free-shipping line", () => {

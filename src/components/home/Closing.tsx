@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { AddToBag } from "@/components/cart/AddToBag";
 import { coffees } from "@/content/coffees";
 import { formatPeso } from "@/lib/format";
+import { SET_OFF } from "@/store/cart";
 import { gsap } from "@/lib/scroll";
 import { RoastClock } from "./RoastClock";
 import "@/styles/home/closing.css";
@@ -50,13 +51,14 @@ export function Closing() {
       </h2>
       <div className="closing-text">
         <p data-reveal>
-          One bag of each, 250 g apiece: four species and 1,490 metres between the first cup and the last.
+          One bag of each, 250 g apiece: four species and 1,490 metres between the first cup and the last. Together they are {formatPeso(SET_OFF)} less than
+          bought one by one.
         </p>
         <div data-reveal style={{ "--i": 1 } as React.CSSProperties}>
           <RoastClock />
         </div>
         <div data-reveal style={{ "--i": 2 } as React.CSSProperties}>
-          <AddToBag slugs={coffees.map((c) => c.slug)} label={`Add all five · ${formatPeso(setPrice)}`} />
+          <AddToBag slugs={coffees.map((c) => c.slug)} label={`Add all five · ${formatPeso(setPrice - SET_OFF)}`} />
         </div>
       </div>
     </section>

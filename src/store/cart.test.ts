@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { FREE_SHIPPING_FROM, lineKey, MAX_QTY, SHIPPING, totals, useCart, type Line } from "./cart";
+import { coffees } from "@/content/coffees";
+import { FREE_SHIPPING_FROM, lineKey, MAX_QTY, SET_OFF, SHIPPING, setsIn, totals, useCart, type Line } from "./cart";
 
 const atok: Line = { slug: "atok", size: "250", grind: "whole", qty: 1 };
 
@@ -70,5 +71,33 @@ describe("totals", () => {
 
   it("ignores a coffee that no longer exists", () => {
     expect(totals([{ ...atok, slug: "gone" }]).count).toBe(0);
+  });
+});
+
+describe("the whole hill", () => {
+  const set: Line[] = coffees.map((c) => ({ slug: c.slug, size: "250", grind: "whole", qty: 1 }));
+
+  it("takes the set price off when all five are in the bag", () => {
+    const t = totals(set);
+    expect(setsIn(set)).toBe(1);
+    expect(t.discount).toBe(SET_OFF);
+    expect(t.total).toBe(t.subtotal - SET_OFF);
+  });
+
+  it("counts two sets only when there are two of every coffee", () => {
+    const most = set.map((l, i) => ({ ...l, qty: i === 0 ? 1 : 2 }));
+    expect(setsIn(most)).toBe(1);
+    expect(setsIn(set.map((l) => ({ ...l, qty: 2 })))).toBe(2);
+  });
+
+  it("gives nothing for four of the five, or for larger bags", () => {
+    expect(totals(set.slice(1)).discount).toBe(0);
+    expect(totals(set.map((l) => ({ ...l, size: "500" as const }))).discount).toBe(0);
+  });
+
+  it("works out free shipping after the set price is taken off", () => {
+    const t = totals(set);
+    expect(t.subtotal - t.discount).toBeGreaterThanOrEqual(FREE_SHIPPING_FROM);
+    expect(t.shipping).toBe(0);
   });
 });

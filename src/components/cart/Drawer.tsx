@@ -1,9 +1,10 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { coffeeBySlug, grindLabel, sizeLabel } from "@/content/coffees";
 import { formatPeso } from "@/lib/format";
+import { lockScroll } from "@/lib/scroll";
 import { FREE_SHIPPING_FROM, lineKey, linePrice, totals, useCart } from "@/store/cart";
 import { TLink } from "../TLink";
 import "@/styles/drawer.css";
@@ -15,6 +16,9 @@ export function Drawer() {
   const setOpen = useCart((s) => s.setOpen);
   const setQty = useCart((s) => s.setQty);
   const remove = useCart((s) => s.remove);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
   const pathname = usePathname();
   const { subtotal, discount, shipping, total, count } = totals(lines);
   const goods = subtotal - discount;
@@ -25,13 +29,43 @@ export function Drawer() {
     setOpen(false);
   }, [pathname, setOpen]);
 
+  useEffect(() => {
+    lockScroll(open);
+    if (open) {
+      opener.current = document.activeElement as HTMLElement | null;
+      closeRef.current?.focus({ preventScroll: true });
+    } else {
+      opener.current?.focus?.({ preventScroll: true });
+      opener.current = null;
+    }
+    if (!open) return;
+    const keys = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+      if (event.key !== "Tab" || !panelRef.current) return;
+      // keep the focus inside the drawer while it is open
+      const items = panelRef.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled])");
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener("keydown", keys);
+    return () => window.removeEventListener("keydown", keys);
+  }, [open, setOpen]);
+
   return (
     <>
       <div className="drawer-veil" data-open={open} onClick={() => setOpen(false)} aria-hidden="true" />
-      <div className="drawer" data-open={open} role="dialog" aria-modal="true" aria-label="Your bag" data-lenis-prevent>
+      <div ref={panelRef} className="drawer" data-open={open} role="dialog" aria-modal="true" aria-label="Your bag" data-lenis-prevent>
         <div className="drawer-top">
           <h2>Your bag</h2>
-          <button type="button" className="drawer-close" onClick={() => setOpen(false)}>
+          <button ref={closeRef} type="button" className="drawer-close" onClick={() => setOpen(false)}>
             Close
           </button>
         </div>

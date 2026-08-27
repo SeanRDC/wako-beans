@@ -36,4 +36,11 @@ export function scrollToTarget(target: string | HTMLElement, offset = 0) {
   else (typeof target === "string" ? document.querySelector(target) : target)?.scrollIntoView();
 }
 
+/** Hold the page still while a layer such as the bag drawer is open. */
+export function lockScroll(locked: boolean) {
+  if (locked) lenis?.stop();
+  else lenis?.start();
+  document.documentElement.style.overflow = locked ? "hidden" : "";
+}
+
 export { gsap, ScrollTrigger };

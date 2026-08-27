@@ -14,6 +14,12 @@ import "@/styles/reveal.css";
 function SavedBag() {
   useEffect(() => {
     void useCart.persist.rehydrate();
+    // another tab changed the bag: read it again, so every tab shows the same one
+    const follow = (event: StorageEvent) => {
+      if (event.key === useCart.persist.getOptions().name) void useCart.persist.rehydrate();
+    };
+    window.addEventListener("storage", follow);
+    return () => window.removeEventListener("storage", follow);
   }, []);
   return null;
 }

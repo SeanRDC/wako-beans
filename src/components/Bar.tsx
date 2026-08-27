@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { totals, useCart } from "@/store/cart";
 import { TLink } from "./TLink";
 import "@/styles/bar.css";
 
@@ -12,7 +13,22 @@ import "@/styles/bar.css";
 export function Bar() {
   const ref = useRef<HTMLElement>(null);
   const pathname = usePathname();
+  const lines = useCart((s) => s.lines);
+  const setOpen = useCart((s) => s.setOpen);
+  const { count } = totals(lines);
   const [hidden, setHidden] = useState(false);
+  const [bump, setBump] = useState(false);
+  const lastCount = useRef(count);
+
+  useEffect(() => {
+    if (count > lastCount.current) {
+      setBump(true);
+      const t = setTimeout(() => setBump(false), 450);
+      lastCount.current = count;
+      return () => clearTimeout(t);
+    }
+    lastCount.current = count;
+  }, [count]);
 
   useEffect(() => {
     const bar = ref.current;
@@ -68,9 +84,11 @@ export function Bar() {
         <TLink href="/#brew" className="bar-hide">
           Brew
         </TLink>
-        <button type="button" className="bar-bag">
+        <button type="button" className="bar-bag" onClick={() => setOpen(true)} aria-label={`Open your bag, ${count} inside`}>
           Bag
-          <span className="bar-count">0</span>
+          <span className="bar-count" data-bump={bump}>
+            {count}
+          </span>
         </button>
       </nav>
     </header>

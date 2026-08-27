@@ -7,14 +7,22 @@ import { arrive } from "@/lib/transition";
 import { useCart } from "@/store/cart";
 import "@/styles/reveal.css";
 
+/**
+ * Reads the saved bag. It is rendered before everything else, so its effect runs
+ * first: no other component can write an empty bag over the saved one.
+ */
+function SavedBag() {
+  useEffect(() => {
+    void useCart.persist.rehydrate();
+  }, []);
+  return null;
+}
+
 /** Everything that has to start once in the browser: smooth scroll, the saved bag, reveals. */
 export function Providers({ children }: { children: ReactNode }) {
   const pathname = usePathname();
 
-  useEffect(() => {
-    void useCart.persist.rehydrate();
-    return startScroll();
-  }, []);
+  useEffect(() => startScroll(), []);
 
   // each page: start at the top, let the sheet leave, and watch its parts come into view
   useEffect(() => {
@@ -44,5 +52,10 @@ export function Providers({ children }: { children: ReactNode }) {
     };
   }, [pathname]);
 
-  return children;
+  return (
+    <>
+      <SavedBag />
+      {children}
+    </>
+  );
 }

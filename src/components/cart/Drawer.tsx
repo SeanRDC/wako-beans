@@ -24,9 +24,9 @@ export function Drawer() {
   const goods = subtotal - discount;
   const toFree = Math.max(0, FREE_SHIPPING_FROM - goods);
 
-  // a new page closes the drawer
+  // a new page closes the drawer (only if it is open: an idle write would save the bag again)
   useEffect(() => {
-    setOpen(false);
+    if (useCart.getState().open) setOpen(false);
   }, [pathname, setOpen]);
 
   useEffect(() => {

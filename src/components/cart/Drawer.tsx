@@ -33,7 +33,8 @@ export function Drawer() {
     lockScroll(open);
     if (open) {
       opener.current = document.activeElement as HTMLElement | null;
-      closeRef.current?.focus({ preventScroll: true });
+      // a moment later: the drawer has to be showing before anything in it can take the focus
+      setTimeout(() => closeRef.current?.focus({ preventScroll: true }), 60);
     } else {
       opener.current?.focus?.({ preventScroll: true });
       opener.current = null;

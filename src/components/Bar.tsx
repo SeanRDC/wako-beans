@@ -84,11 +84,12 @@ export function Bar() {
         <TLink href="/#brew" className="bar-hide">
           Brew
         </TLink>
-        <button type="button" className="bar-bag" onClick={() => setOpen(true)} aria-label={`Open your bag, ${count} inside`}>
+        <button type="button" className="bar-bag" onClick={() => setOpen(true)}>
           Bag
           <span className="bar-count" data-bump={bump}>
             {count}
           </span>
+          <span className="sr">{count === 1 ? "item" : "items"}, open your bag</span>
         </button>
       </nav>
     </header>

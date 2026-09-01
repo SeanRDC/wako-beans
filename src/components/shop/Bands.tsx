@@ -1,13 +1,36 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import { AddToBag } from "@/components/cart/AddToBag";
 import { TLink } from "@/components/TLink";
 import { coffees, fieldStyle } from "@/content/coffees";
 import { formatNumber, formatPeso } from "@/lib/format";
+import { gsap } from "@/lib/scroll";
 import "@/styles/shop/bands.css";
 
 /** The shelf: one band of colour for each coffee, the bag large and the name larger. */
 export function Bands() {
+  const root = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.utils.toArray<HTMLElement>(".band", el).forEach((band, i) => {
+        const dir = i % 2 ? 1 : -1;
+        gsap.fromTo(
+          band.querySelector(".band-media img"),
+          { yPercent: 12, rotate: 7 * dir },
+          { yPercent: -8, rotate: -5 * dir, ease: "none", scrollTrigger: { trigger: band, start: "top bottom", end: "bottom top", scrub: 0.4 } },
+        );
+      });
+    });
+    return () => mm.revert();
+  }, []);
+
   return (
-    <div>
+    <div ref={root}>
       {coffees.map((coffee, i) => (
         <article className="band field" key={coffee.slug} style={fieldStyle(coffee)} data-field>
           <TLink href={`/coffee/${coffee.slug}`} className="band-media" sheet={coffee.colors.ground} aria-label={`About ${coffee.name}`} tabIndex={-1}>

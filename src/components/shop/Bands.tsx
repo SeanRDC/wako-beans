@@ -46,7 +46,7 @@ export function Bands() {
             />
           </TLink>
           <div className="band-text">
-            <h2 className="band-name display lines" data-lines>
+            <h2 className="band-name display lines" data-lines style={{ "--n": coffee.name.length } as React.CSSProperties}>
               <span className="l">
                 <span>{coffee.name}</span>
               </span>

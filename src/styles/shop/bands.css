@@ -69,7 +69,7 @@
 }
 
 .band-name {
-  font-size: 10.5vw;
+  font-size: min(10.5vw, 46vw / (var(--n, 5) * 0.92));
   line-height: 0.9;
 }
 
@@ -116,7 +116,7 @@
   }
 
   .band-name {
-    font-size: 17vw;
+    font-size: min(17vw, 90vw / (var(--n, 5) * 0.92));
   }
 
   .band-buy .button {

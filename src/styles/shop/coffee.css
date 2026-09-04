@@ -1,0 +1,57 @@
+/* A coffee's own page: the turning bag, the buying form, and what is in the cup. */
+
+.coffee {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gutter);
+  padding: 0 var(--gutter);
+}
+
+.coffee-stage {
+  grid-column: 1 / span 6;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 560px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.coffee-main {
+  grid-column: 8 / span 5;
+  min-width: 0;
+  padding: calc(var(--bar) + clamp(32px, 6vw, 88px)) 0 var(--section);
+  display: grid;
+  gap: clamp(40px, 5vw, 72px);
+  align-content: start;
+}
+
+.coffee-head {
+  display: grid;
+  gap: 16px;
+}
+
+.coffee-name {
+  font-size: min(8.6vw, 38vw / (var(--n, 5) * 0.92));
+  line-height: 0.9;
+  margin-left: -0.04em;
+}
+
+.coffee-line {
+  max-width: 32ch;
+}
+
+.spin {
+  position: relative;
+  height: min(92svh, 78vw);
+  aspect-ratio: 2 / 3;
+}
+
+.spin img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}

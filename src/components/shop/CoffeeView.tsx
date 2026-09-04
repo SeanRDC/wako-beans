@@ -1,9 +1,21 @@
-import { fieldStyle, type Coffee } from "@/content/coffees";
-import { formatNumber } from "@/lib/format";
+"use client";
+
+import { useState } from "react";
+import { AddToBag } from "@/components/cart/AddToBag";
+import { fieldStyle, grinds, priceOf, sizes, type Coffee, type GrindId, type SizeId } from "@/content/coffees";
+import { formatNumber, formatPeso } from "@/lib/format";
+import { MAX_QTY } from "@/store/cart";
+import { RoastClock } from "../home/RoastClock";
 import { Spin } from "./Spin";
 import "@/styles/shop/coffee.css";
 
 export function CoffeeView({ coffee }: { coffee: Coffee }) {
+  const [size, setSize] = useState<SizeId>("250");
+  const [grind, setGrind] = useState<GrindId>("whole");
+  const [qty, setQty] = useState(1);
+
+  const price = priceOf(coffee, size) * qty;
+
   return (
     <>
       <div className="coffee field" style={fieldStyle(coffee)} data-field data-bar="clear">
@@ -23,6 +35,46 @@ export function CoffeeView({ coffee }: { coffee: Coffee }) {
               {coffee.species} from {coffee.place}, grown at {formatNumber(coffee.altitude)} metres.
             </p>
           </header>
+
+          <form className="buy" onSubmit={(e) => e.preventDefault()} aria-label={`Buy ${coffee.name}`}>
+            <fieldset>
+              <legend>Size</legend>
+              <div className="chips">
+                {sizes.map((s) => (
+                  <label className="chip" key={s.id}>
+                    <input type="radio" name="size" value={s.id} checked={size === s.id} onChange={() => setSize(s.id)} />
+                    <span>
+                      {s.label} · {formatPeso(priceOf(coffee, s.id))}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Grind</legend>
+              <div className="chips">
+                {grinds.map((g) => (
+                  <label className="chip" key={g.id}>
+                    <input type="radio" name="grind" value={g.id} checked={grind === g.id} onChange={() => setGrind(g.id)} />
+                    <span>{g.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <div className="buy-row">
+              <div className="stepper stepper--ink" role="group" aria-label="How many bags">
+                <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="One bag fewer">
+                  −
+                </button>
+                <output>{qty}</output>
+                <button type="button" onClick={() => setQty((q) => Math.min(MAX_QTY, q + 1))} aria-label="One bag more">
+                  +
+                </button>
+              </div>
+              <AddToBag slugs={[coffee.slug]} size={size} grind={grind} qty={qty} label={`Add to bag · ${formatPeso(price)}`} />
+            </div>
+            <RoastClock className="small" />
+          </form>
         </div>
       </div>
     </>

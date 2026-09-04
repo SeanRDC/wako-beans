@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import { coffeeBySlug, grindLabel, sizeLabel } from "@/content/coffees";
 import { formatPeso } from "@/lib/format";
 import { lockScroll } from "@/lib/scroll";
-import { FREE_SHIPPING_FROM, lineKey, linePrice, totals, useCart } from "@/store/cart";
+import { FREE_SHIPPING_FROM, lineKey, linePrice, planLabel, totals, useCart } from "@/store/cart";
 import { TLink } from "../TLink";
 import "@/styles/drawer.css";
 
@@ -94,6 +94,7 @@ export function Drawer() {
                     <p className="num">{formatPeso(linePrice(line))}</p>
                     <p className="line-meta">
                       {sizeLabel(line.size)}, {grindLabel(line.grind).toLowerCase()}
+                      {line.plan && line.plan !== "once" ? `, ${planLabel(line).toLowerCase()}` : ""}
                     </p>
                     <div className="stepper">
                       <button type="button" onClick={() => setQty(key, line.qty - 1)} aria-label={`One fewer ${coffee.name}`}>

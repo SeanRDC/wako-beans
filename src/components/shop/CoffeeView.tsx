@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { AddToBag } from "@/components/cart/AddToBag";
-import { fieldStyle, grinds, priceOf, sizes, type Coffee, type GrindId, type SizeId } from "@/content/coffees";
+import { fieldStyle, grinds, sizes, type Coffee, type GrindId, type SizeId } from "@/content/coffees";
 import { formatNumber, formatPeso } from "@/lib/format";
-import { MAX_QTY } from "@/store/cart";
+import { MAX_QTY, plans, unitPrice, type Plan } from "@/store/cart";
 import { RoastClock } from "../home/RoastClock";
 import { Spin } from "./Spin";
 import "@/styles/shop/coffee.css";
@@ -13,8 +13,9 @@ export function CoffeeView({ coffee }: { coffee: Coffee }) {
   const [size, setSize] = useState<SizeId>("250");
   const [grind, setGrind] = useState<GrindId>("whole");
   const [qty, setQty] = useState(1);
+  const [plan, setPlan] = useState<Plan>("once");
 
-  const price = priceOf(coffee, size) * qty;
+  const price = unitPrice({ slug: coffee.slug, size, plan }) * qty;
 
   return (
     <>
@@ -44,7 +45,7 @@ export function CoffeeView({ coffee }: { coffee: Coffee }) {
                   <label className="chip" key={s.id}>
                     <input type="radio" name="size" value={s.id} checked={size === s.id} onChange={() => setSize(s.id)} />
                     <span>
-                      {s.label} · {formatPeso(priceOf(coffee, s.id))}
+                      {s.label} · {formatPeso(unitPrice({ slug: coffee.slug, size: s.id, plan }))}
                     </span>
                   </label>
                 ))}
@@ -61,6 +62,22 @@ export function CoffeeView({ coffee }: { coffee: Coffee }) {
                 ))}
               </div>
             </fieldset>
+            <fieldset>
+              <legend>How often</legend>
+              <div className="chips">
+                {plans.map((p) => (
+                  <label className="chip" key={p.id}>
+                    <input type="radio" name="plan" value={p.id} checked={plan === p.id} onChange={() => setPlan(p.id)} />
+                    <span>{p.label}</span>
+                  </label>
+                ))}
+              </div>
+              <p className="small" aria-live="polite">
+                {plan === "once"
+                  ? "A standing order is 10% cheaper and can be stopped at any time."
+                  : "10% off every bag. It goes into the roast on a Tuesday, and you can stop it at any time."}
+              </p>
+            </fieldset>
             <div className="buy-row">
               <div className="stepper stepper--ink" role="group" aria-label="How many bags">
                 <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="One bag fewer">
@@ -71,7 +88,7 @@ export function CoffeeView({ coffee }: { coffee: Coffee }) {
                   +
                 </button>
               </div>
-              <AddToBag slugs={[coffee.slug]} size={size} grind={grind} qty={qty} label={`Add to bag · ${formatPeso(price)}`} />
+              <AddToBag slugs={[coffee.slug]} size={size} grind={grind} qty={qty} plan={plan} label={`Add to bag · ${formatPeso(price)}`} />
             </div>
             <RoastClock className="small" />
           </form>

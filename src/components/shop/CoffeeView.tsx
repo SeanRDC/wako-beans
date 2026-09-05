@@ -9,6 +9,13 @@ import { RoastClock } from "../home/RoastClock";
 import { Spin } from "./Spin";
 import "@/styles/shop/coffee.css";
 
+const scales = [
+  ["Body", "body"],
+  ["Acidity", "acidity"],
+  ["Sweetness", "sweetness"],
+  ["Roast", "roastLevel"],
+] as const;
+
 export function CoffeeView({ coffee }: { coffee: Coffee }) {
   const [size, setSize] = useState<SizeId>("250");
   const [grind, setGrind] = useState<GrindId>("whole");
@@ -92,6 +99,20 @@ export function CoffeeView({ coffee }: { coffee: Coffee }) {
             </div>
             <RoastClock className="small" />
           </form>
+
+          <section className="taste" aria-label="How it tastes" data-reveal>
+            <h2 className="coffee-sub">{coffee.notes.join(", ")}</h2>
+            {scales.map(([label, key]) => (
+              <div className="taste-row" key={key}>
+                <span>{label}</span>
+                <span className="taste-bar" role="img" aria-label={`${coffee[key]} out of 5`}>
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <i key={n} data-on={n <= coffee[key]} style={{ "--k": n } as React.CSSProperties} />
+                  ))}
+                </span>
+              </div>
+            ))}
+          </section>
         </div>
       </div>
     </>

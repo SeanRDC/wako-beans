@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { coffees } from "@/content/coffees";
-import { FREE_SHIPPING_FROM, lineKey, MAX_QTY, SET_OFF, SHIPPING, setsIn, totals, useCart, type Line } from "./cart";
+import { FREE_SHIPPING_FROM, lineKey, MAX_QTY, SET_OFF, SHIPPING, setsIn, totals, unitPrice, useCart, type Line } from "./cart";
 
 const atok: Line = { slug: "atok", size: "250", grind: "whole", qty: 1 };
 
@@ -71,6 +71,24 @@ describe("totals", () => {
 
   it("ignores a coffee that no longer exists", () => {
     expect(totals([{ ...atok, slug: "gone" }]).count).toBe(0);
+  });
+});
+
+describe("standing orders", () => {
+  it("are a tenth cheaper, to the nearest ten pesos", () => {
+    expect(unitPrice({ slug: "atok", size: "250", plan: "once" })).toBe(520);
+    expect(unitPrice({ slug: "atok", size: "250", plan: "2w" })).toBe(470);
+    expect(unitPrice({ slug: "atok", size: "1000", plan: "4w" })).toBe(1680);
+  });
+
+  it("stay on their own line, apart from a one-time bag of the same coffee", () => {
+    useCart.getState().add(atok);
+    useCart.getState().add({ ...atok, plan: "2w" });
+    expect(useCart.getState().lines).toHaveLength(2);
+  });
+
+  it("treat a line saved before plans existed as one time", () => {
+    expect(lineKey(atok)).toBe(lineKey({ ...atok, plan: "once" }));
   });
 });
 

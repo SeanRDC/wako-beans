@@ -189,6 +189,31 @@
   }
 }
 
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px var(--gutter);
+}
+
+.facts dt {
+  font-size: var(--step-small);
+  color: var(--soft);
+}
+
+.facts dd {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  font-size: var(--step-lead);
+  line-height: 1.1;
+  margin-top: 4px;
+}
+
+.coffee-story {
+  max-width: 46ch;
+}
+
 .coffee-sub {
   font-family: var(--font-display);
   font-weight: 800;

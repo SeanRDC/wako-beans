@@ -113,6 +113,37 @@ export function CoffeeView({ coffee }: { coffee: Coffee }) {
               </div>
             ))}
           </section>
+
+          <p className="coffee-story" data-reveal>
+            {coffee.story}
+          </p>
+
+          <dl className="facts" data-reveal>
+            <div>
+              <dt>Species</dt>
+              <dd>{coffee.species}</dd>
+            </div>
+            <div>
+              <dt>Grown at</dt>
+              <dd className="num">{formatNumber(coffee.altitude)} m</dd>
+            </div>
+            <div>
+              <dt>Process</dt>
+              <dd>{coffee.process}</dd>
+            </div>
+            <div>
+              <dt>Roast</dt>
+              <dd>{coffee.roast}</dd>
+            </div>
+            <div>
+              <dt>Variety</dt>
+              <dd>{coffee.speciesNote}</dd>
+            </div>
+            <div>
+              <dt>Island</dt>
+              <dd>{coffee.island}</dd>
+            </div>
+          </dl>
         </div>
       </div>
     </>

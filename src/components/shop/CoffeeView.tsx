@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { AddToBag } from "@/components/cart/AddToBag";
+import { brewById } from "@/content/brew";
 import { fieldStyle, grinds, sizes, type Coffee, type GrindId, type SizeId } from "@/content/coffees";
 import { formatNumber, formatPeso } from "@/lib/format";
 import { MAX_QTY, plans, unitPrice, type Plan } from "@/store/cart";
@@ -21,8 +22,12 @@ export function CoffeeView({ coffee }: { coffee: Coffee }) {
   const [grind, setGrind] = useState<GrindId>("whole");
   const [qty, setQty] = useState(1);
   const [plan, setPlan] = useState<Plan>("once");
+  const [cups, setCups] = useState(2);
 
   const price = unitPrice({ slug: coffee.slug, size, plan }) * qty;
+  const brew = brewById(coffee.best);
+  const water = brew.cup * cups;
+  const dose = Math.round((water / brew.ratio) * 10) / 10;
 
   return (
     <>
@@ -144,6 +149,25 @@ export function CoffeeView({ coffee }: { coffee: Coffee }) {
               <dd>{coffee.island}</dd>
             </div>
           </dl>
+
+          <section className="recipe" aria-labelledby="recipe-title" data-reveal>
+            <h2 id="recipe-title">Best as {brew.name.toLowerCase()}</h2>
+            <p className="coffee-story">{brew.how}</p>
+            <div className="brew-calc">
+              <div className="stepper stepper--ink" role="group" aria-label="Cups to brew">
+                <button type="button" onClick={() => setCups((c) => Math.max(1, c - 1))} aria-label="One cup fewer">
+                  −
+                </button>
+                <output>{cups}</output>
+                <button type="button" onClick={() => setCups((c) => Math.min(8, c + 1))} aria-label="One cup more">
+                  +
+                </button>
+              </div>
+              <p className="num" aria-live="polite">
+                {cups} {cups === 1 ? "cup" : "cups"}: <strong>{dose} g</strong> of coffee, <strong>{water} g</strong> of water, {brew.time}
+              </p>
+            </div>
+          </section>
         </div>
       </div>
     </>

@@ -214,6 +214,13 @@
   max-width: 46ch;
 }
 
+.recipe {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+
+.recipe h2,
 .coffee-sub {
   font-family: var(--font-display);
   font-weight: 800;

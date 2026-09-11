@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AddToBag } from "@/components/cart/AddToBag";
+import { TLink } from "@/components/TLink";
 import { coffees, fieldStyle } from "@/content/coffees";
 import { formatPeso } from "@/lib/format";
 import { formatDay, nextRoast, weekIndex } from "@/lib/roast";
@@ -44,9 +45,9 @@ export function Closeup() {
           <p className="num">
             {formatPeso(coffee.price)} for 250 g
           </p>
-          <div className="closeup-thumb">
+          <TLink href={`/coffee/${coffee.slug}`} className="closeup-thumb" sheet={coffee.colors.ground} aria-label={`About ${coffee.name}`}>
             <img src={`/images/bags/${coffee.slug}-sm.webp`} alt="" width={500} height={750} loading="lazy" />
-          </div>
+          </TLink>
           <AddToBag slugs={[coffee.slug]} label="Add to bag" className="button button--wide" />
         </div>
       </div>

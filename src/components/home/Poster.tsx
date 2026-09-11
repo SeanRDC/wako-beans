@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { AddToBag } from "@/components/cart/AddToBag";
+import { TLink } from "@/components/TLink";
 import { coffees, fieldStyle } from "@/content/coffees";
 import { formatNumber, formatPeso } from "@/lib/format";
 import { gsap } from "@/lib/scroll";
@@ -191,6 +192,9 @@ export function Poster() {
             </p>
 
             <div className="panel-buy" data-in>
+              <TLink href={`/coffee/${coffee.slug}`} className="link" sheet={coffee.colors.ground}>
+                About {coffee.name}
+              </TLink>
               <AddToBag slugs={[coffee.slug]} label={`Add ${coffee.name} · ${formatPeso(coffee.price)}`} />
             </div>
           </article>

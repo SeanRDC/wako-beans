@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { TLink } from "@/components/TLink";
 import { brews } from "@/content/brew";
-import { coffees } from "@/content/coffees";
+import { coffeeBySlug, coffees } from "@/content/coffees";
 import "@/styles/home/brew.css";
 
 /**
@@ -72,6 +73,7 @@ export function Brew() {
         <ul ref={list} className="brew-list">
           {brews.map((b, i) => {
             const on = i === open;
+            const coffee = coffeeBySlug(b.coffee);
             return (
               <li className="brew-row" key={b.id} data-on={on} data-active={i === active} data-reveal style={{ "--i": i } as React.CSSProperties}>
                 <button
@@ -108,6 +110,11 @@ export function Brew() {
                         {cups} {cups === 1 ? "cup" : "cups"}: <strong>{dose} g</strong> of coffee, <strong>{water} g</strong> of water
                       </p>
                     </div>
+                    {coffee && (
+                      <TLink href={`/coffee/${coffee.slug}`} className="link" sheet={coffee.colors.ground}>
+                        Brew it with {coffee.name}
+                      </TLink>
+                    )}
                   </div>
                 </div>
               </li>

@@ -229,3 +229,42 @@
   font-size: var(--step-lead);
   line-height: 1.1;
 }
+
+.next {
+  display: block;
+  padding: clamp(56px, 9vw, 120px) var(--gutter);
+  overflow: hidden;
+}
+
+.next-say {
+  display: block;
+  font-weight: 500;
+  margin-top: 12px;
+}
+
+.next-name {
+  font-size: min(17vw, 74vw / (var(--n, 5) * 0.92));
+  line-height: 0.86;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4vw;
+  transition: transform 800ms var(--ease-out);
+}
+
+.next-name img {
+  height: 0.9em;
+  width: auto;
+  transform: rotate(8deg);
+  transition: transform 800ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .next:hover .next-name {
+    transform: translateX(2vw);
+  }
+
+  .next:hover .next-name img {
+    transform: rotate(-4deg) scale(1.08);
+  }
+}

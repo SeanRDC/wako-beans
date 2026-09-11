@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { AddToBag } from "@/components/cart/AddToBag";
+import { TLink } from "@/components/TLink";
 import { brewById } from "@/content/brew";
-import { fieldStyle, grinds, sizes, type Coffee, type GrindId, type SizeId } from "@/content/coffees";
+import { coffees, fieldStyle, grinds, sizes, type Coffee, type GrindId, type SizeId } from "@/content/coffees";
 import { formatNumber, formatPeso } from "@/lib/format";
 import { MAX_QTY, plans, unitPrice, type Plan } from "@/store/cart";
 import { RoastClock } from "../home/RoastClock";
@@ -28,6 +29,7 @@ export function CoffeeView({ coffee }: { coffee: Coffee }) {
   const brew = brewById(coffee.best);
   const water = brew.cup * cups;
   const dose = Math.round((water / brew.ratio) * 10) / 10;
+  const next = coffees[(coffees.indexOf(coffee) + 1) % coffees.length];
 
   return (
     <>
@@ -170,6 +172,16 @@ export function CoffeeView({ coffee }: { coffee: Coffee }) {
           </section>
         </div>
       </div>
+
+      <TLink href={`/coffee/${next.slug}`} className="next field" style={fieldStyle(next)} sheet={next.colors.ground} data-field>
+        <span className="next-name display" style={{ "--n": next.name.length } as React.CSSProperties}>
+          {next.name}
+          <img src={`/images/bags/${next.slug}-sm.webp`} alt="" width={500} height={750} loading="lazy" />
+        </span>
+        <span className="next-say">
+          Next down the mountain, at {formatNumber(next.altitude)} metres
+        </span>
+      </TLink>
     </>
   );
 }

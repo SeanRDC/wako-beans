@@ -54,6 +54,14 @@ for (const slug of slugs) {
   await make(join(renders, "phone", `${slug}.png`), join(out, "bags", `${slug}-phone.webp`), async (s) =>
     (await feather(s, { side: 0.12, bottom: 0.065 })).webp({ quality: 86, alphaQuality: 92, effort: 5 }),
   );
+
+  // turn frames
+  const spin = join(renders, "spin", slug);
+  if (existsSync(spin)) {
+    for (const file of readdirSync(spin).filter((f) => f.endsWith(".png"))) {
+      await make(join(spin, file), join(out, "spin", slug, file.replace(".png", ".webp")), async (s) => (await feather(s, bag)).webp({ quality: 80, alphaQuality: 88, effort: 5 }));
+    }
+  }
 }
 
 for (const kind of kinds) {

@@ -7,8 +7,8 @@ const FRAMES = 24;
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
- * The bag, turnable. A sharp still shows at rest; dragging sideways
- * plays 24 rendered frames of a full turn.
+ * The bag, turnable. A sharp still shows at rest; dragging sideways (or the arrow
+ * keys) plays 24 rendered frames of a full turn.
  * If the frames cannot load, the still simply stays.
  */
 export function Spin({ slug, name }: { slug: string; name: string }) {
@@ -77,10 +77,17 @@ export function Spin({ slug, name }: { slug: string; name: string }) {
       aim();
       setDrag(false);
     };
+    const keys = (event: KeyboardEvent) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      state.drag += event.key === "ArrowLeft" ? -2 : 2;
+      aim();
+    };
     el.addEventListener("pointerdown", down);
     el.addEventListener("pointermove", move);
     el.addEventListener("pointerup", up);
     el.addEventListener("pointercancel", up);
+    el.addEventListener("keydown", keys);
 
     return () => {
       alive = false;
@@ -89,6 +96,7 @@ export function Spin({ slug, name }: { slug: string; name: string }) {
       el.removeEventListener("pointermove", move);
       el.removeEventListener("pointerup", up);
       el.removeEventListener("pointercancel", up);
+      el.removeEventListener("keydown", keys);
     };
   }, [slug]);
 
@@ -97,8 +105,9 @@ export function Spin({ slug, name }: { slug: string; name: string }) {
       ref={root}
       className="spin"
       data-drag={drag}
+      tabIndex={0}
       role="img"
-      aria-label={`The ${name} bag. Drag sideways to turn it.`}
+      aria-label={`The ${name} bag. Drag sideways or use the left and right arrow keys to turn it.`}
     >
       <canvas ref={canvas} width={480} height={720} style={{ opacity: resting ? 0 : 1 }} aria-hidden="true" />
       <img

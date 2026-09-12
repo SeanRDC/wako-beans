@@ -46,14 +46,35 @@
   position: relative;
   height: min(92svh, 78vw);
   aspect-ratio: 2 / 3;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-.spin img {
+.spin[data-drag="true"] {
+  cursor: grabbing;
+}
+
+.spin img,
+.spin canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
+  pointer-events: none;
+}
+
+.spin-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  font-size: var(--step-small);
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 .buy {

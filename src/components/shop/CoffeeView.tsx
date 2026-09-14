@@ -35,7 +35,7 @@ export function CoffeeView({ coffee }: { coffee: Coffee }) {
     <>
       <div className="coffee field" style={fieldStyle(coffee)} data-field data-bar="clear">
         <div className="coffee-stage">
-          <Spin slug={coffee.slug} name={coffee.name} />
+          <Spin slug={coffee.slug} name={coffee.name} scrollWith=".coffee-main" />
         </div>
 
         <div className="coffee-main">

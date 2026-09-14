@@ -1,17 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { gsap } from "@/lib/scroll";
+import { gsap, ScrollTrigger } from "@/lib/scroll";
 
 const FRAMES = 24;
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
  * The bag, turnable. A sharp still shows at rest; dragging sideways (or the arrow
- * keys) plays 24 rendered frames of a full turn.
+ * keys) plays 24 rendered frames of a full turn, and scrolling the page turns it once.
  * If the frames cannot load, the still simply stays.
  */
-export function Spin({ slug, name }: { slug: string; name: string }) {
+export function Spin({ slug, name, scrollWith }: { slug: string; name: string; scrollWith?: string }) {
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [ready, setReady] = useState(false);
@@ -40,8 +40,8 @@ export function Spin({ slug, name }: { slug: string; name: string }) {
     const fetchFrames = () => frames.forEach((img, i) => (img.src = `/images/spin/${slug}/${pad(i)}.webp`));
     const waitToFetch = setTimeout(fetchFrames, 1500);
 
-    const state = { drag: 0, shown: -1 };
-    const turn = { v: 0 }; // in frames, eased toward the drag
+    const state = { drag: 0, scroll: 0, shown: -1 };
+    const turn = { v: 0 }; // in frames, eased toward drag + scroll
     const draw = () => {
       const index = ((Math.round(turn.v) % FRAMES) + FRAMES) % FRAMES;
       const atRest = index === 0 && Math.abs(turn.v - Math.round(turn.v)) < 0.02;
@@ -52,7 +52,7 @@ export function Spin({ slug, name }: { slug: string; name: string }) {
       ctx.drawImage(frames[index], 0, 0, cv.width, cv.height);
     };
     const to = gsap.quickTo(turn, "v", { duration: 0.7, ease: "power3.out", onUpdate: draw });
-    const aim = () => to(state.drag);
+    const aim = () => to(state.drag + state.scroll);
 
     // drag sideways to turn; let go and it settles on the nearest frame
     let startX = 0;
@@ -89,16 +89,32 @@ export function Spin({ slug, name }: { slug: string; name: string }) {
     el.addEventListener("pointercancel", up);
     el.addEventListener("keydown", keys);
 
+    // one full turn over the length of the page beside it
+    let trigger: ScrollTrigger | undefined;
+    const target = scrollWith ? document.querySelector(scrollWith) : null;
+    if (target && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      trigger = ScrollTrigger.create({
+        trigger: target,
+        start: "top top",
+        end: "bottom bottom",
+        onUpdate: (self) => {
+          state.scroll = Math.round(self.progress * FRAMES);
+          aim();
+        },
+      });
+    }
+
     return () => {
       alive = false;
       clearTimeout(waitToFetch);
+      trigger?.kill();
       el.removeEventListener("pointerdown", down);
       el.removeEventListener("pointermove", move);
       el.removeEventListener("pointerup", up);
       el.removeEventListener("pointercancel", up);
       el.removeEventListener("keydown", keys);
     };
-  }, [slug]);
+  }, [slug, scrollWith]);
 
   return (
     <div

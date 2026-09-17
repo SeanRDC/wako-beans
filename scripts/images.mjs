@@ -55,8 +55,9 @@ for (const slug of slugs) {
     (await feather(s, { side: 0.12, bottom: 0.065 })).webp({ quality: 86, alphaQuality: 92, effort: 5 }),
   );
 
-  // turn frames
-  const spin = join(renders, "spin", slug);
+  // turn frames: the sharper set when it has been rendered, else the first one
+  const sharp720 = join(root, "assets", "3d", "out", "renders-hi", "spin", slug);
+  const spin = existsSync(sharp720) && readdirSync(sharp720).length >= 24 ? sharp720 : join(renders, "spin", slug);
   if (existsSync(spin)) {
     for (const file of readdirSync(spin).filter((f) => f.endsWith(".png"))) {
       await make(join(spin, file), join(out, "spin", slug, file.replace(".png", ".webp")), async (s) => (await feather(s, bag)).webp({ quality: 80, alphaQuality: 88, effort: 5 }));

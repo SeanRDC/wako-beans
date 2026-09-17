@@ -125,7 +125,7 @@ export function Spin({ slug, name, scrollWith }: { slug: string; name: string; s
       role="img"
       aria-label={`The ${name} bag. Drag sideways or use the left and right arrow keys to turn it.`}
     >
-      <canvas ref={canvas} width={480} height={720} style={{ opacity: resting ? 0 : 1 }} aria-hidden="true" />
+      <canvas ref={canvas} width={720} height={1080} style={{ opacity: resting ? 0 : 1 }} aria-hidden="true" />
       <img
         src={`/images/bags/${slug}.webp`}
         alt=""

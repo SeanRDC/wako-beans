@@ -235,6 +235,38 @@
   max-width: 46ch;
 }
 
+.nutrition {
+  display: grid;
+  gap: 12px;
+  max-width: 420px;
+}
+
+.nutrition table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 8px solid var(--ink);
+  border-bottom: 8px solid var(--ink);
+}
+
+.nutrition th,
+.nutrition td {
+  padding: 8px 0;
+  border-top: 2px solid var(--ink);
+  font-weight: 500;
+  text-align: left;
+}
+
+.nutrition tr:first-child th,
+.nutrition tr:first-child td {
+  border-top: 0;
+}
+
+.nutrition td {
+  text-align: right;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
 .recipe {
   display: grid;
   gap: 16px;

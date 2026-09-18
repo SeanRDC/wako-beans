@@ -152,6 +152,49 @@ export function CoffeeView({ coffee }: { coffee: Coffee }) {
             </div>
           </dl>
 
+          <section className="nutrition" aria-labelledby="nutrition-title" data-reveal>
+            <h2 id="nutrition-title" className="coffee-sub">
+              Nutrition facts
+            </h2>
+            <p className="small">Serving size 15 g, one 250 ml cup. About {Math.floor(250 / 15)} servings in a 250 g bag.</p>
+            <table>
+              <caption className="sr">Amount per serving, brewed and black</caption>
+              <tbody>
+                <tr>
+                  <th scope="row">Calories</th>
+                  <td>2 kcal</td>
+                </tr>
+                <tr>
+                  <th scope="row">Total fat</th>
+                  <td>0 g</td>
+                </tr>
+                <tr>
+                  <th scope="row">Sodium</th>
+                  <td>5 mg</td>
+                </tr>
+                <tr>
+                  <th scope="row">Total carbohydrates</th>
+                  <td>0 g</td>
+                </tr>
+                <tr>
+                  <th scope="row">Sugars</th>
+                  <td>0 g</td>
+                </tr>
+                <tr>
+                  <th scope="row">Protein</th>
+                  <td>0 g</td>
+                </tr>
+                <tr>
+                  <th scope="row">Caffeine</th>
+                  <td>about {coffee.caffeine} mg</td>
+                </tr>
+              </tbody>
+            </table>
+            <p className="small">
+              Ingredients: 100% roasted {coffee.species.toLowerCase()} coffee beans. Values are for black coffee; milk and sugar add to them.
+            </p>
+          </section>
+
           <section className="recipe" aria-labelledby="recipe-title" data-reveal>
             <h2 id="recipe-title">Best as {brew.name.toLowerCase()}</h2>
             <p className="coffee-story">{brew.how}</p>

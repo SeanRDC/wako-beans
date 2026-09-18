@@ -18,6 +18,7 @@
     "acidity": 5,
     "sweetness": 4,
     "best": "pour-over",
+    "caffeine": 150,
     "colors": { "ground": "#9c1220", "ink": "#ffffff", "soft": "#f0b9bd", "bag": "#1d1a19", "print": "#ffd9dc", "button": "#ffd9dc", "buttonInk": "#9c1220" }
   },
   {
@@ -39,6 +40,7 @@
     "acidity": 4,
     "sweetness": 5,
     "best": "aeropress",
+    "caffeine": 150,
     "colors": { "ground": "#0f3d30", "ink": "#ffffff", "soft": "#b5d1c5", "bag": "#a31423", "print": "#ffd9dc", "button": "#ffd9dc", "buttonInk": "#0f3d30" }
   },
   {
@@ -60,6 +62,7 @@
     "acidity": 2,
     "sweetness": 3,
     "best": "espresso",
+    "caffeine": 280,
     "colors": { "ground": "#f2b632", "ink": "#1e1c1b", "soft": "#5a4410", "bag": "#f1ebdf", "print": "#1e1c1b", "button": "#1e1c1b", "buttonInk": "#f2b632" }
   },
   {
@@ -81,6 +84,7 @@
     "acidity": 4,
     "sweetness": 3,
     "best": "french-press",
+    "caffeine": 130,
     "colors": { "ground": "#ffd9dc", "ink": "#9c1220", "soft": "#9c1220", "bag": "#f2b632", "print": "#9c1220", "button": "#9c1220", "buttonInk": "#ffd9dc" }
   },
   {
@@ -102,6 +106,7 @@
     "acidity": 1,
     "sweetness": 3,
     "best": "moka-pot",
+    "caffeine": 165,
     "colors": { "ground": "#1e1c1b", "ink": "#f2b632", "soft": "#d8cfc4", "bag": "#17604a", "print": "#f2b632", "button": "#f2b632", "buttonInk": "#1e1c1b" }
   }
 ]

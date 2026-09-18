@@ -30,6 +30,8 @@ export type Coffee = {
   acidity: number;
   sweetness: number;
   best: string;
+  /** mg in one 15 g serving, approximate */
+  caffeine: number;
   colors: Colors;
 };
 

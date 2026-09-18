@@ -38,7 +38,7 @@ Each coffee has its own seed, so each bag has its own wrinkles and every build o
 
 ## The label (`labels/label.html`)
 
-One HTML page, 8 px to the millimetre: front, right gusset, back, left gusset, 3264 × 2000. It reads a coffee from `src/content/coffees.json`, so the bag and the site can never disagree. The front carries the name up the side and an altitude column on a 0 to 2,000 m scale; in a row, the five columns step down like a chart. The back carries the story, the facts and the roast stamp.
+One HTML page, 8 px to the millimetre: front, right gusset, back, left gusset, 3264 × 2000. It reads a coffee from `src/content/coffees.json`, so the bag and the site can never disagree. The front carries the name up the side and an altitude column on a 0 to 2,000 m scale; in a row, the five columns step down like a chart. The back carries the story, the facts, a nutrition panel and the roast stamp.
 
 ## The beans (`beans.py`)
 

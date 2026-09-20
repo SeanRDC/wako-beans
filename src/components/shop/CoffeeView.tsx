@@ -121,9 +121,22 @@ export function CoffeeView({ coffee }: { coffee: Coffee }) {
             ))}
           </section>
 
-          <p className="coffee-story" data-reveal>
-            {coffee.story}
-          </p>
+          <section className="origin" aria-label="Where it comes from">
+            <div className="origin-tile" data-reveal="mask">
+              <div>
+                <img
+                  src={`/images/beans/${coffee.species.toLowerCase()}.webp`}
+                  alt={`Roasted ${coffee.species.toLowerCase()} beans`}
+                  width={960}
+                  height={1200}
+                  loading="lazy"
+                />
+              </div>
+            </div>
+            <p className="coffee-story" data-reveal>
+              {coffee.story}
+            </p>
+          </section>
 
           <dl className="facts" data-reveal>
             <div>
@@ -214,6 +227,10 @@ export function CoffeeView({ coffee }: { coffee: Coffee }) {
             </div>
           </section>
         </div>
+      </div>
+
+      <div className="coffee-band" data-field data-bar="clear" data-bar-ink="#ffffff">
+        <img src="/images/beans/bed.webp" alt="Roasted coffee beans, seen close" width={1920} height={1080} loading="lazy" />
       </div>
 
       <TLink href={`/coffee/${next.slug}`} className="next field" style={fieldStyle(next)} sheet={next.colors.ground} data-field>

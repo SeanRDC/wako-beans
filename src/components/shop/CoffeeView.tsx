@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AddToBag } from "@/components/cart/AddToBag";
 import { TLink } from "@/components/TLink";
 import { brewById } from "@/content/brew";
 import { coffees, fieldStyle, grinds, sizes, type Coffee, type GrindId, type SizeId } from "@/content/coffees";
 import { formatNumber, formatPeso } from "@/lib/format";
+import { gsap } from "@/lib/scroll";
 import { MAX_QTY, plans, unitPrice, type Plan } from "@/store/cart";
 import { RoastClock } from "../home/RoastClock";
 import { Spin } from "./Spin";
@@ -30,10 +31,26 @@ export function CoffeeView({ coffee }: { coffee: Coffee }) {
   const water = brew.cup * cups;
   const dose = Math.round((water / brew.ratio) * 10) / 10;
   const next = coffees[(coffees.indexOf(coffee) + 1) % coffees.length];
+  const root = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap
+        .timeline({ defaults: { ease: "power4.out" }, delay: 0.25 })
+        // the bag only moves: it is the page's main picture, so it is never hidden while it loads
+        .fromTo(el.querySelector(".spin"), { yPercent: 16, rotate: 6 }, { yPercent: 0, rotate: 0, duration: 1.3 }, 0)
+        .fromTo(el.querySelector(".coffee-name .l > span"), { yPercent: 108 }, { yPercent: 0, duration: 1.0 }, 0.1)
+        .fromTo(el.querySelectorAll(".coffee-head > p, .buy > *"), { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.07 }, 0.35);
+    });
+    return () => mm.revert();
+  }, []);
 
   return (
     <>
-      <div className="coffee field" style={fieldStyle(coffee)} data-field data-bar="clear">
+      <div ref={root} className="coffee field" style={fieldStyle(coffee)} data-field data-bar="clear">
         <div className="coffee-stage">
           <Spin slug={coffee.slug} name={coffee.name} scrollWith=".coffee-main" />
         </div>

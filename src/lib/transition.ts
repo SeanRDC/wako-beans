@@ -42,6 +42,24 @@ export function arrive() {
   waiting = false;
   clearTimeout(fallback);
 
+  // Going from one page to another on the same colour (a coffee's page from its own band):
+  // the sheet fades instead of leaving, so the field seems to stay and only what is on it changes.
+  const field = document.querySelector<HTMLElement>("main [data-field]");
+  const same = field && getComputedStyle(field).backgroundColor === getComputedStyle(el).backgroundColor;
+  if (same) {
+    gsap.to(el, {
+      autoAlpha: 0,
+      duration: 0.35,
+      ease: "power1.out",
+      delay: 0.1,
+      onComplete: () => {
+        gsap.set(el, { yPercent: 101, autoAlpha: 1 });
+        busy = false;
+      },
+    });
+    return;
+  }
+
   gsap.to(el, {
     yPercent: -101,
     duration: 0.7,

@@ -19,9 +19,12 @@ export function leave(push: () => void, colour = "#1e1c1b") {
   if (busy) return;
   busy = true;
   el.style.setProperty("--sheet", colour);
+  // The stylesheet parks the sheet below the screen with translateY(101%). GSAP reads that as a
+  // pixel offset (y) and would add yPercent on top of it, so the sheet would rise only to just
+  // below the screen and the new page would show at once. Clear y so yPercent alone places it.
   gsap.fromTo(
     el,
-    { yPercent: 101, autoAlpha: 1 },
+    { y: 0, yPercent: 101, autoAlpha: 1 },
     {
       yPercent: 0,
       duration: 0.6,

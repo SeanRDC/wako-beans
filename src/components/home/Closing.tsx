@@ -36,7 +36,7 @@ export function Closing() {
           className="closing-img"
           src="/images/row.webp"
           alt="The five Wako Beans bags standing in a row, from Atok at 1,800 metres down to Lipa at 310"
-          width={2000}
+          width={2400}
           height={900}
           loading="lazy"
         />

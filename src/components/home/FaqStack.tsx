@@ -88,7 +88,7 @@ export function FaqStack() {
               {c.bag ? (
                 <img className="card-bag" src={`/images/bags/${c.bag}-sm.webp`} alt="" width={500} height={750} loading="lazy" decoding="async" aria-hidden="true" />
               ) : (
-                <img className="card-row" src="/images/row.webp" alt="" width={2000} height={900} loading="lazy" decoding="async" aria-hidden="true" />
+                <img className="card-row" src="/images/row.webp" alt="" width={2400} height={900} loading="lazy" decoding="async" aria-hidden="true" />
               )}
               <div className="card-dusk" aria-hidden="true" />
             </div>

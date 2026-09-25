@@ -1,7 +1,7 @@
 """Renders for the Wako Beans site.
 
     blender -b --factory-startup -P assets/3d/render.py -- --job hero
-    blender -b --factory-startup -P assets/3d/render.py -- --job spin --only atok
+    blender -b --factory-startup -P assets/3d/render.py -- --job spin --only atok --frames 32
     blender -b --factory-startup -P assets/3d/render.py -- --job row
     blender -b --factory-startup -P assets/3d/render.py -- --job phone
     blender -b --factory-startup -P assets/3d/render.py -- --job test --only atok
@@ -171,7 +171,7 @@ def job_phone(out, samples, scale):
 
 def job_spin(out, samples, scale):
     """A full turn of each bag in equal steps, for the product page's drag-to-turn."""
-    frames = int(arg("--frames", "24"))
+    frames = int(arg("--frames", "32"))
     start = int(arg("--from", "0"))
     for coffee in wanted():
         scene = setup(samples)
@@ -192,8 +192,8 @@ def job_row(out, samples, scale):
         carrier.location.x = (i - 2) * gap
         carrier.rotation_euler.z = math.radians((-7, 5, -3, 6, -5)[i])
     studio((0.0, 0.0, 0.125), scale=1.9)
-    camera((0.0, -2.35, 0.30), (0.0, 0.0, 0.118), 110.0, vertical=False)
-    render(scene, os.path.join(out, "row.png"), (2000, 900), scale)
+    camera((0.0, -2.35, 0.30), (0.0, 0.0, 0.118), 90.0, vertical=False)
+    render(scene, os.path.join(out, "row.png"), (2400, 900), scale)
 
 
 def job_test(out, samples, scale):

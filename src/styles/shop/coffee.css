@@ -358,3 +358,34 @@
     transform: rotate(-4deg) scale(1.08);
   }
 }
+
+@media (max-width: 860px) {
+  .coffee {
+    display: block;
+    padding: 0;
+  }
+
+  .coffee-stage {
+    position: relative;
+    height: 78svh;
+    min-height: 480px;
+    padding-top: var(--bar);
+  }
+
+  .spin {
+    height: 68svh;
+  }
+
+  /* here the bag sits right above the name, and it already turns as the page scrolls */
+  .spin-hint {
+    display: none;
+  }
+
+  .coffee-main {
+    padding: 8px var(--gutter) 72px;
+  }
+
+  .coffee-name {
+    font-size: min(17vw, 90vw / (var(--n, 5) * 0.92));
+  }
+}

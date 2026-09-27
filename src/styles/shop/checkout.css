@@ -1,0 +1,129 @@
+/* Checkout. */
+
+.checkout {
+  --ground: var(--white);
+  --ink: var(--char);
+  --soft: #5f5a57;
+  --button: var(--carmine);
+  --button-ink: var(--white);
+  min-height: 100svh;
+  padding: calc(var(--bar) + clamp(32px, 5vw, 72px)) var(--gutter) var(--section);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gutter);
+  row-gap: 40px;
+  align-items: start;
+}
+
+.checkout h1 {
+  grid-column: 1 / -1;
+  font-size: clamp(2.5rem, 7vw, 7rem);
+  line-height: 0.9;
+}
+
+.checkout-form {
+  grid-column: 1 / span 6;
+  display: grid;
+  gap: 36px;
+}
+
+.checkout-form fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.checkout-form legend {
+  padding: 0;
+  margin-bottom: 16px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  font-size: var(--step-lead);
+}
+
+.fieldrow {
+  display: grid;
+  gap: 6px;
+}
+
+.fieldrow--wide {
+  grid-column: 1 / -1;
+}
+
+.fieldrow label {
+  font-weight: 500;
+  font-size: var(--step-small);
+}
+
+.fieldrow input,
+.fieldrow select {
+  width: 100%;
+  height: 54px;
+  padding: 0 14px;
+  background: #f0eeec;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  font-size: var(--step-body);
+  transition: border-color var(--t-hover) ease, background-color var(--t-hover) ease;
+}
+
+.fieldrow input:focus-visible,
+.fieldrow select:focus-visible {
+  outline: 0;
+  border-bottom-color: var(--char);
+  background: #e7e4e1;
+}
+
+.fieldrow[data-bad="true"] input,
+.fieldrow[data-bad="true"] select {
+  border-bottom-color: var(--carmine);
+}
+
+.fieldrow .error {
+  color: var(--carmine);
+  font-size: var(--step-small);
+  font-weight: 500;
+}
+
+.checkout-side {
+  grid-column: 8 / span 5;
+  position: sticky;
+  top: calc(var(--bar) + 16px);
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  background: #f0eeec;
+}
+
+.checkout-side h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  font-size: var(--step-lead);
+}
+
+@media (max-width: 860px) {
+  .checkout {
+    display: block;
+  }
+
+  .checkout h1 {
+    margin-bottom: 32px;
+  }
+
+  .checkout-form fieldset {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout-side {
+    position: static;
+    margin-top: 40px;
+  }
+}

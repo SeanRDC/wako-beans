@@ -1,6 +1,10 @@
 "use client";
 
+import { RoastClock } from "@/components/home/RoastClock";
+import { coffeeBySlug, grindLabel, sizeLabel } from "@/content/coffees";
 import { provinces } from "@/lib/checkout";
+import { formatPeso } from "@/lib/format";
+import { lineKey, linePrice, planLabel, totals, useCart } from "@/store/cart";
 import "@/styles/shop/checkout.css";
 
 const fields = [
@@ -10,6 +14,9 @@ const fields = [
 ] as const;
 
 export default function Checkout() {
+  const lines = useCart((s) => s.lines);
+  const { discount, shipping, total } = totals(lines);
+
   const text = (name: string, label: string, type: string, auto: string, wide: boolean, extra?: Record<string, string>) => {
     return (
       <div className={`fieldrow${wide ? " fieldrow--wide" : ""}`} key={name}>
@@ -48,9 +55,41 @@ export default function Checkout() {
         </fieldset>
 
         <button type="submit" className="button">
-          Place the order
+          Place the order · {formatPeso(total)}
         </button>
       </form>
+
+      <aside className="checkout-side" aria-label="Your order">
+        <h2>Your order</h2>
+        {lines.map((line) => {
+          const coffee = coffeeBySlug(line.slug);
+          if (!coffee) return null;
+          return (
+            <div className="sum" key={lineKey(line)}>
+              <span>
+                {line.qty} × {coffee.name}, {sizeLabel(line.size)}, {grindLabel(line.grind).toLowerCase()}
+                {line.plan && line.plan !== "once" ? `, ${planLabel(line).toLowerCase()}` : ""}
+              </span>
+              <span className="num">{formatPeso(linePrice(line))}</span>
+            </div>
+          );
+        })}
+        {discount > 0 && (
+          <div className="sum">
+            <span>The whole hill, all five together</span>
+            <span className="num">−{formatPeso(discount)}</span>
+          </div>
+        )}
+        <div className="sum">
+          <span>Shipping</span>
+          <span className="num">{shipping ? formatPeso(shipping) : "Free"}</span>
+        </div>
+        <div className="sum sum--total">
+          <span>Total</span>
+          <span className="num">{formatPeso(total)}</span>
+        </div>
+        <RoastClock className="small" />
+      </aside>
     </section>
   );
 }

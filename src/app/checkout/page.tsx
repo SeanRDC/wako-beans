@@ -1,8 +1,9 @@
 "use client";
 
+import { useRef, useState, type FormEvent } from "react";
 import { RoastClock } from "@/components/home/RoastClock";
 import { coffeeBySlug, grindLabel, sizeLabel } from "@/content/coffees";
-import { provinces } from "@/lib/checkout";
+import { provinces, validate, type OrderErrors } from "@/lib/checkout";
 import { formatPeso } from "@/lib/format";
 import { lineKey, linePrice, planLabel, totals, useCart } from "@/store/cart";
 import "@/styles/shop/checkout.css";
@@ -15,13 +16,34 @@ const fields = [
 
 export default function Checkout() {
   const lines = useCart((s) => s.lines);
+  const form = useRef<HTMLFormElement>(null);
+  const [errors, setErrors] = useState<OrderErrors>({});
   const { discount, shipping, total } = totals(lines);
 
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const values = Object.fromEntries(new FormData(event.currentTarget));
+    const result = validate(values);
+    if (!result.ok) {
+      setErrors(result.errors);
+      const first = Object.keys(result.errors)[0];
+      form.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      return;
+    }
+    setErrors({});
+  }
+
   const text = (name: string, label: string, type: string, auto: string, wide: boolean, extra?: Record<string, string>) => {
+    const error = errors[name as keyof OrderErrors];
     return (
-      <div className={`fieldrow${wide ? " fieldrow--wide" : ""}`} key={name}>
+      <div className={`fieldrow${wide ? " fieldrow--wide" : ""}`} data-bad={Boolean(error)} key={name}>
         <label htmlFor={name}>{label}</label>
-        <input id={name} name={name} type={type} autoComplete={auto} {...extra} />
+        <input id={name} name={name} type={type} autoComplete={auto} aria-invalid={Boolean(error)} aria-describedby={error ? `${name}-error` : undefined} {...extra} />
+        {error && (
+          <p className="error" id={`${name}-error`}>
+            {error}
+          </p>
+        )}
       </div>
     );
   };
@@ -30,7 +52,7 @@ export default function Checkout() {
     <section className="checkout field" data-field>
       <h1 className="display">Check out</h1>
 
-      <form className="checkout-form" onSubmit={(e) => e.preventDefault()}>
+      <form ref={form} className="checkout-form" onSubmit={submit} noValidate>
         <fieldset>
           <legend>Who it's for</legend>
           {fields.map((f) => text(f.name, f.label, f.type, f.auto, f.wide))}
@@ -40,9 +62,9 @@ export default function Checkout() {
           <legend>Where it goes</legend>
           {text("address", "House number and street", "text", "street-address", true)}
           {text("city", "City or town", "text", "address-level2", false)}
-          <div className="fieldrow">
+          <div className="fieldrow" data-bad={Boolean(errors.province)}>
             <label htmlFor="province">Province</label>
-            <select id="province" name="province" defaultValue="" autoComplete="address-level1">
+            <select id="province" name="province" defaultValue="" autoComplete="address-level1" aria-invalid={Boolean(errors.province)}>
               <option value="" disabled>
                 Choose one
               </option>
@@ -50,6 +72,7 @@ export default function Checkout() {
                 <option key={p}>{p}</option>
               ))}
             </select>
+            {errors.province && <p className="error">{errors.province}</p>}
           </div>
           {text("postal", "Postal code", "text", "postal-code", false, { inputMode: "numeric", maxLength: "4" })}
         </fieldset>

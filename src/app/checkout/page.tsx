@@ -3,7 +3,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import { RoastClock } from "@/components/home/RoastClock";
 import { coffeeBySlug, grindLabel, sizeLabel } from "@/content/coffees";
-import { provinces, validate, type OrderErrors } from "@/lib/checkout";
+import { payments, provinces, validate, type OrderErrors } from "@/lib/checkout";
 import { formatPeso } from "@/lib/format";
 import { lineKey, linePrice, planLabel, totals, useCart } from "@/store/cart";
 import "@/styles/shop/checkout.css";
@@ -53,6 +53,8 @@ export default function Checkout() {
       <h1 className="display">Check out</h1>
 
       <form ref={form} className="checkout-form" onSubmit={submit} noValidate>
+        <p className="checkout-note">Wako Beans is a portfolio concept. Nothing here is charged or shipped, so there is no card form: fill it in and see the order through.</p>
+
         <fieldset>
           <legend>Who it's for</legend>
           {fields.map((f) => text(f.name, f.label, f.type, f.auto, f.wide))}
@@ -75,6 +77,18 @@ export default function Checkout() {
             {errors.province && <p className="error">{errors.province}</p>}
           </div>
           {text("postal", "Postal code", "text", "postal-code", false, { inputMode: "numeric", maxLength: "4" })}
+        </fieldset>
+
+        <fieldset>
+          <legend>How you'd pay</legend>
+          <div className="pay">
+            {payments.map((p, i) => (
+              <label key={p.id}>
+                <input type="radio" name="payment" value={p.id} defaultChecked={i === 0} />
+                {p.label}
+              </label>
+            ))}
+          </div>
         </fieldset>
 
         <button type="submit" className="button">

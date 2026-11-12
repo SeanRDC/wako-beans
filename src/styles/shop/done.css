@@ -1,0 +1,45 @@
+/* The order is in. */
+
+.done {
+  min-height: 100svh;
+  padding: calc(var(--bar) + clamp(40px, 7vw, 96px)) var(--gutter) var(--section);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gutter);
+  row-gap: 48px;
+  align-content: start;
+}
+
+.done h1 {
+  grid-column: 1 / -1;
+  font-size: clamp(3rem, 10.5vw, 11rem);
+  line-height: 0.9;
+}
+
+.done-say {
+  grid-column: 1 / span 5;
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+
+.done-list {
+  grid-column: 7 / span 6;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.done-list .sum--total {
+  margin-top: 8px;
+}
+
+@media (max-width: 860px) {
+  .done {
+    display: block;
+  }
+
+  .done-say {
+    margin-block: 32px 48px;
+  }
+}

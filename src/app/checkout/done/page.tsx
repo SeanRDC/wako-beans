@@ -1,12 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Summary } from "@/components/shop/Summary";
 import { TLink } from "@/components/TLink";
-import { coffeeBySlug, grindLabel, sizeLabel } from "@/content/coffees";
 import type { Order } from "@/lib/checkout";
-import { formatPeso } from "@/lib/format";
 import { formatDay, nextRoast } from "@/lib/roast";
-import { lineKey, linePrice, planLabel } from "@/store/cart";
 import "@/styles/shop/done.css";
 
 export default function Done() {
@@ -56,33 +54,7 @@ export default function Done() {
       </div>
 
       <div className="done-list" aria-label="What you ordered">
-        {order.lines.map((line) => {
-          const coffee = coffeeBySlug(line.slug);
-          if (!coffee) return null;
-          return (
-            <div className="sum" key={lineKey(line)}>
-              <span>
-                {line.qty} × {coffee.name}, {sizeLabel(line.size)}, {grindLabel(line.grind).toLowerCase()}
-                {line.plan && line.plan !== "once" ? `, ${planLabel(line).toLowerCase()}` : ""}
-              </span>
-              <span className="num">{formatPeso(linePrice(line))}</span>
-            </div>
-          );
-        })}
-        {order.discount > 0 && (
-          <div className="sum">
-            <span>The whole hill, all five together</span>
-            <span className="num">−{formatPeso(order.discount)}</span>
-          </div>
-        )}
-        <div className="sum">
-          <span>Shipping</span>
-          <span className="num">{order.shipping ? formatPeso(order.shipping) : "Free"}</span>
-        </div>
-        <div className="sum sum--total">
-          <span>Total</span>
-          <span className="num">{formatPeso(order.total)}</span>
-        </div>
+        <Summary lines={order.lines} discount={order.discount} shipping={order.shipping} total={order.total} />
       </div>
     </section>
   );

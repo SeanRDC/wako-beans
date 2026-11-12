@@ -3,11 +3,11 @@
 import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
 import { RoastClock } from "@/components/home/RoastClock";
-import { coffeeBySlug, grindLabel, sizeLabel } from "@/content/coffees";
+import { Summary } from "@/components/shop/Summary";
 import { orderId, payments, provinces, validate, type Order, type OrderErrors } from "@/lib/checkout";
 import { formatPeso } from "@/lib/format";
 import { leave } from "@/lib/transition";
-import { lineKey, linePrice, planLabel, totals, useCart } from "@/store/cart";
+import { totals, useCart } from "@/store/cart";
 import "@/styles/shop/checkout.css";
 
 const fields = [
@@ -110,33 +110,7 @@ export default function Checkout() {
 
       <aside className="checkout-side" aria-label="Your order">
         <h2>Your order</h2>
-        {lines.map((line) => {
-          const coffee = coffeeBySlug(line.slug);
-          if (!coffee) return null;
-          return (
-            <div className="sum" key={lineKey(line)}>
-              <span>
-                {line.qty} × {coffee.name}, {sizeLabel(line.size)}, {grindLabel(line.grind).toLowerCase()}
-                {line.plan && line.plan !== "once" ? `, ${planLabel(line).toLowerCase()}` : ""}
-              </span>
-              <span className="num">{formatPeso(linePrice(line))}</span>
-            </div>
-          );
-        })}
-        {discount > 0 && (
-          <div className="sum">
-            <span>The whole hill, all five together</span>
-            <span className="num">−{formatPeso(discount)}</span>
-          </div>
-        )}
-        <div className="sum">
-          <span>Shipping</span>
-          <span className="num">{shipping ? formatPeso(shipping) : "Free"}</span>
-        </div>
-        <div className="sum sum--total">
-          <span>Total</span>
-          <span className="num">{formatPeso(total)}</span>
-        </div>
+        <Summary lines={lines} discount={discount} shipping={shipping} total={total} />
         <RoastClock className="small" />
       </aside>
     </section>

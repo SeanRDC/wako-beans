@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { Line } from "@/store/cart";
 
 export const provinces = [
   "Metro Manila",
@@ -40,6 +41,17 @@ export const orderSchema = z.object({
 export type OrderForm = z.infer<typeof orderSchema>;
 export type OrderErrors = Partial<Record<keyof OrderForm, string>>;
 
+export type Order = {
+  id: string;
+  placed: string;
+  form: OrderForm;
+  lines: Line[];
+  subtotal: number;
+  discount: number;
+  shipping: number;
+  total: number;
+};
+
 export function validate(values: Record<string, unknown>): { ok: true; data: OrderForm } | { ok: false; errors: OrderErrors } {
   const result = orderSchema.safeParse(values);
   if (result.success) return { ok: true, data: result.data };
@@ -49,4 +61,11 @@ export function validate(values: Record<string, unknown>): { ok: true; data: Ord
     if (key && !errors[key]) errors[key] = issue.message;
   }
   return { ok: false, errors };
+}
+
+/** WB, the date, and four characters: enough to read back over the phone. */
+export function orderId(now: Date = new Date()) {
+  const date = now.toISOString().slice(2, 10).replaceAll("-", "");
+  const tail = Math.random().toString(36).slice(2, 6).toUpperCase().padEnd(4, "X");
+  return `WB-${date}-${tail}`;
 }

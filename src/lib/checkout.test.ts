@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validate } from "./checkout";
+import { orderId, validate } from "./checkout";
 
 const good = {
   name: "Maria Santos",
@@ -45,5 +45,11 @@ describe("validate", () => {
     expect(result.ok).toBe(false);
     if (result.ok) return;
     expect(Object.keys(result.errors)).toHaveLength(8);
+  });
+});
+
+describe("orderId", () => {
+  it("reads WB, the date, and four characters", () => {
+    expect(orderId(new Date("2026-11-17T03:00:00Z"))).toMatch(/^WB-261117-[A-Z0-9]{4}$/);
   });
 });

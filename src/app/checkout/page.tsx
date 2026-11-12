@@ -1,10 +1,12 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
 import { RoastClock } from "@/components/home/RoastClock";
 import { coffeeBySlug, grindLabel, sizeLabel } from "@/content/coffees";
-import { payments, provinces, validate, type OrderErrors } from "@/lib/checkout";
+import { orderId, payments, provinces, validate, type Order, type OrderErrors } from "@/lib/checkout";
 import { formatPeso } from "@/lib/format";
+import { leave } from "@/lib/transition";
 import { lineKey, linePrice, planLabel, totals, useCart } from "@/store/cart";
 import "@/styles/shop/checkout.css";
 
@@ -15,10 +17,13 @@ const fields = [
 ] as const;
 
 export default function Checkout() {
+  const router = useRouter();
   const lines = useCart((s) => s.lines);
+  const clear = useCart((s) => s.clear);
   const form = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<OrderErrors>({});
-  const { discount, shipping, total } = totals(lines);
+  const [sending, setSending] = useState(false);
+  const { subtotal, discount, shipping, total } = totals(lines);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -31,6 +36,13 @@ export default function Checkout() {
       return;
     }
     setErrors({});
+    setSending(true);
+    const order: Order = { id: orderId(), placed: new Date().toISOString(), form: result.data, lines, subtotal, discount, shipping, total };
+    sessionStorage.setItem("wako-beans-order", JSON.stringify(order));
+    leave(() => {
+      router.push("/checkout/done");
+      clear();
+    }, "#9c1220");
   }
 
   const text = (name: string, label: string, type: string, auto: string, wide: boolean, extra?: Record<string, string>) => {
@@ -91,8 +103,8 @@ export default function Checkout() {
           </div>
         </fieldset>
 
-        <button type="submit" className="button">
-          Place the order · {formatPeso(total)}
+        <button type="submit" className="button" disabled={sending}>
+          {sending ? "Placing your order" : `Place the order · ${formatPeso(total)}`}
         </button>
       </form>
 

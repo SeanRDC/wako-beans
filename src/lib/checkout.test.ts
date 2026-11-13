@@ -29,6 +29,7 @@ describe("validate", () => {
     expect(result.ok).toBe(false);
     if (result.ok) return;
     expect(Object.keys(result.errors).sort()).toEqual(["email", "phone", "postal"]);
+    expect(result.errors.phone).toMatch(/mobile number/);
     expect(result.errors.postal).toMatch(/four digits/);
   });
 

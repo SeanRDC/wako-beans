@@ -28,8 +28,6 @@ export const orderSchema = z.object({
   phone: z
     .string()
     .trim()
-    .min(11)
-    .max(16)
     .regex(/^(\+63|0)9\d{2}[ -]?\d{3}[ -]?\d{4}$/, "Use a mobile number such as 0917 123 4567."),
   address: z.string().trim().min(6, "Add the house number and street."),
   city: z.string().trim().min(2, "Add the city or town."),

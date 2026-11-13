@@ -1,10 +1,9 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense } from "react";
 import { Summary } from "@/components/shop/Summary";
 import { TLink } from "@/components/TLink";
-import type { Order } from "@/lib/checkout";
 import { useOrders } from "@/lib/orders";
 import { formatDay, nextRoast } from "@/lib/roast";
 import "@/styles/shop/done.css";
@@ -12,14 +11,11 @@ import "@/styles/shop/done.css";
 function Confirmation() {
   const orders = useOrders();
   const wanted = useSearchParams().get("order");
-  const [order, setOrder] = useState<Order | null | undefined>(undefined);
+
+  if (orders === undefined) return <section className="done field" data-field aria-busy="true" />;
 
   // a named order, or the newest one when the address names none
-  useEffect(() => {
-    if (orders) setOrder((wanted ? orders.find((o) => o.id === wanted) : orders[0]) ?? null);
-  }, [orders, wanted]);
-
-  if (order === undefined) return <section className="done field" data-field aria-busy="true" />;
+  const order = wanted ? orders.find((o) => o.id === wanted) : orders[0];
 
   if (!order) {
     return (

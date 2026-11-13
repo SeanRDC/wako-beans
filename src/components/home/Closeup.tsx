@@ -1,23 +1,22 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { AddToBag } from "@/components/cart/AddToBag";
 import { TLink } from "@/components/TLink";
 import { coffees, fieldStyle } from "@/content/coffees";
 import { formatPeso } from "@/lib/format";
 import { formatDay, nextRoast, weekIndex } from "@/lib/roast";
 import { gsap } from "@/lib/scroll";
+import { useNow } from "@/lib/useNow";
 import "@/styles/home/closeup.css";
 
 /** A wall of beans, close, and one card: the coffee this week's roast is built around. */
 export function Closeup() {
   const root = useRef<HTMLElement>(null);
   // Which coffee leads changes with each week's roast, so it is worked out on the visitor's clock.
-  const [now, setNow] = useState<Date | null>(null);
+  const now = useNow();
   const coffee = coffees[now ? weekIndex(now, coffees.length) : 0];
   const day = now ? formatDay(nextRoast(now).roast) : null;
-
-  useEffect(() => setNow(new Date()), []);
 
   useEffect(() => {
     const el = root.current;

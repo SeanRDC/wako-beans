@@ -47,7 +47,8 @@ export type Order = {
   form: OrderForm;
   lines: Line[];
   subtotal: number;
-  discount: number;
+  /** taken off for complete sets of five; absent on orders placed before sets existed */
+  discount?: number;
   shipping: number;
   total: number;
 };

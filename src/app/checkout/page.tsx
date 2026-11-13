@@ -6,6 +6,7 @@ import { RoastClock } from "@/components/home/RoastClock";
 import { Summary } from "@/components/shop/Summary";
 import { orderId, payments, provinces, validate, type Order, type OrderErrors } from "@/lib/checkout";
 import { formatPeso } from "@/lib/format";
+import { saveOrder } from "@/lib/orders";
 import { leave } from "@/lib/transition";
 import { totals, useCart } from "@/store/cart";
 import "@/styles/shop/checkout.css";
@@ -38,9 +39,9 @@ export default function Checkout() {
     setErrors({});
     setSending(true);
     const order: Order = { id: orderId(), placed: new Date().toISOString(), form: result.data, lines, subtotal, discount, shipping, total };
-    sessionStorage.setItem("wako-beans-order", JSON.stringify(order));
+    saveOrder(order);
     leave(() => {
-      router.push("/checkout/done");
+      router.push(`/checkout/done?order=${order.id}`);
       clear();
     }, "#9c1220");
   }

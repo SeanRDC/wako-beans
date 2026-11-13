@@ -43,3 +43,49 @@
     margin-block: 32px 48px;
   }
 }
+
+/* past orders */
+.orders {
+  min-height: 100svh;
+  padding: calc(var(--bar) + clamp(40px, 7vw, 96px)) var(--gutter) var(--section);
+  display: grid;
+  gap: clamp(48px, 6vw, 88px);
+  align-content: start;
+}
+
+.orders h1 {
+  font-size: clamp(2.5rem, 8vw, 8rem);
+  line-height: 0.9;
+}
+
+.order {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gutter);
+  row-gap: 20px;
+}
+
+.order header {
+  grid-column: 1 / span 5;
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  align-content: start;
+}
+
+.order-id {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-size: var(--step-lead);
+}
+
+@media (max-width: 860px) {
+  .order {
+    display: block;
+  }
+
+  .order header {
+    margin-bottom: 20px;
+  }
+}

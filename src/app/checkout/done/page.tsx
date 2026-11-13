@@ -55,6 +55,9 @@ function Confirmation() {
         <TLink href="/" className="button">
           Back to the top of the hill
         </TLink>
+        <TLink href="/orders" className="link">
+          All your orders
+        </TLink>
       </div>
 
       <div className="done-list" aria-label="What you ordered">

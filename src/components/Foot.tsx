@@ -8,6 +8,7 @@ export function Foot() {
       <p>Wako Beans, a portfolio concept</p>
       <nav aria-label="Footer">
         <TLink href="/shop">Shop</TLink>
+        <TLink href="/orders">Your orders</TLink>
         <TLink href="/credits">Credits</TLink>
         <a href="https://github.com/SeanRDC" target="_blank" rel="noreferrer">
           GitHub

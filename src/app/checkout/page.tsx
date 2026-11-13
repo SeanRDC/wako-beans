@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
 import { RoastClock } from "@/components/home/RoastClock";
+import { TLink } from "@/components/TLink";
 import { Summary } from "@/components/shop/Summary";
 import { orderId, payments, provinces, validate, type Order, type OrderErrors } from "@/lib/checkout";
 import { formatPeso } from "@/lib/format";
@@ -24,7 +25,7 @@ export default function Checkout() {
   const form = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<OrderErrors>({});
   const [sending, setSending] = useState(false);
-  const { subtotal, discount, shipping, total } = totals(lines);
+  const { subtotal, discount, shipping, total, count } = totals(lines);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -60,6 +61,22 @@ export default function Checkout() {
       </div>
     );
   };
+
+  if (count === 0 && !sending) {
+    return (
+      <section className="plain field checkout" data-field style={{ display: "grid" }}>
+        <h1 className="display" style={{ gridColumn: "1 / -1" }}>
+          Your bag is empty
+        </h1>
+        <p className="lead" style={{ gridColumn: "1 / -1" }}>
+          Add a coffee or two and come back.
+        </p>
+        <TLink href="/shop" className="button" style={{ gridColumn: "1 / -1", justifySelf: "start" }}>
+          See the five coffees
+        </TLink>
+      </section>
+    );
+  }
 
   return (
     <section className="checkout field" data-field>

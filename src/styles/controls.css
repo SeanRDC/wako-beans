@@ -46,7 +46,7 @@
 .button--quiet {
   background: transparent;
   color: var(--ink);
-  box-shadow: inset 0 0 0 2px var(--ink);
+  border: 2px solid var(--ink);
 }
 
 .button--quiet::before {

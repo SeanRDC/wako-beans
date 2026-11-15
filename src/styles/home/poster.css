@@ -168,8 +168,8 @@
   }
 
   .panel-bagw {
-    --bag-h: min(80svh, 165vw);
-    top: calc(76px + 4vw);
+    --bag-h: min(74svh, 150vw);
+    top: calc(76px + 16vw);
   }
 
   .panel-alt {
@@ -204,8 +204,7 @@
   }
 
   .panel-name {
-    font-size: var(--step-lead);
-    margin-bottom: 4px;
+    display: none;
   }
 
   .panel-say {

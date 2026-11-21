@@ -13,6 +13,9 @@ export function Foot() {
         <a href="https://github.com/SeanRDC" target="_blank" rel="noreferrer">
           GitHub
         </a>
+        <a href="https://www.linkedin.com/in/sean-rhani-dela-cruz-834573334" target="_blank" rel="noreferrer">
+          LinkedIn
+        </a>
         <a href="https://wako-matcha.vercel.app/" target="_blank" rel="noreferrer">
           Wako Matcha
         </a>

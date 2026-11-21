@@ -256,7 +256,7 @@ export function CoffeeView({ coffee }: { coffee: Coffee }) {
           <img src={`/images/bags/${next.slug}-sm.webp`} alt="" width={500} height={750} loading="lazy" />
         </span>
         <span className="next-say">
-          Next down the mountain, at {formatNumber(next.altitude)} metres
+          {coffees.indexOf(next) === 0 ? "Back to the top of the mountain" : "Next down the mountain"}, at {formatNumber(next.altitude)} metres
         </span>
       </TLink>
     </>

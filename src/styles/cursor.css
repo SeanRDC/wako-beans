@@ -1,0 +1,108 @@
+/* The pointer: a roasted bean in the ink of the field under it. */
+
+/* the system pointer gives way to the bean, except where text is typed */
+html.has-bean,
+html.has-bean * {
+  cursor: none !important;
+}
+
+html.has-bean :is(input:not([type="radio"]):not([type="checkbox"]), textarea, [contenteditable="true"]) {
+  cursor: text !important;
+}
+
+.cursor {
+  --cursor-ink: var(--char);
+  --cursor-ground: var(--white);
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 90;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.cursor[data-shown="true"] {
+  opacity: 1;
+}
+
+.cursor-bean,
+.cursor-word {
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: -50% -50%;
+  transition: scale 340ms var(--ease-out);
+}
+
+.cursor-bean {
+  width: 28px;
+  height: 19px;
+}
+
+.cursor-bean svg {
+  display: block;
+  overflow: visible;
+}
+
+.cursor-body {
+  fill: var(--cursor-ink);
+  stroke: transparent;
+  stroke-width: 0;
+  transition: fill 260ms ease, stroke 260ms ease;
+}
+
+.cursor-crease {
+  fill: none;
+  stroke: var(--cursor-ground);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  transition: stroke 260ms ease, stroke-width 300ms var(--ease-out);
+}
+
+/* over links and buttons the bean grows hollow, so the words under it still read */
+.cursor[data-state="link"] .cursor-bean {
+  scale: 1.7;
+}
+
+.cursor[data-state="link"] .cursor-body {
+  fill: transparent;
+  stroke: var(--cursor-ink);
+  stroke-width: 1.3;
+}
+
+.cursor[data-state="link"] .cursor-crease {
+  stroke: var(--cursor-ink);
+  stroke-width: 1.1;
+}
+
+/* over things that do more than they look: a square with the word, in the field's colours */
+.cursor-word {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  background: var(--cursor-ink);
+  color: var(--cursor-ground);
+  font-size: var(--step-small);
+  font-weight: 500;
+  scale: 0;
+  transition: scale 320ms var(--ease-out), background 260ms ease, color 260ms ease;
+}
+
+.cursor[data-state="word"] .cursor-word {
+  scale: 1;
+}
+
+.cursor[data-state="word"] .cursor-bean,
+.cursor[data-state="text"] .cursor-bean {
+  scale: 0;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor {
+    display: none;
+  }
+}

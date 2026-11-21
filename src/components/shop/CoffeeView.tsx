@@ -250,7 +250,7 @@ export function CoffeeView({ coffee }: { coffee: Coffee }) {
         <img src="/images/beans/bed.webp" alt="Roasted coffee beans, seen close" width={1920} height={1080} loading="lazy" />
       </div>
 
-      <TLink href={`/coffee/${next.slug}`} className="next field" style={fieldStyle(next)} sheet={next.colors.ground} data-field>
+      <TLink href={`/coffee/${next.slug}`} className="next field" style={fieldStyle(next)} sheet={next.colors.ground} data-field data-cursor="View">
         <span className="next-name display" style={{ "--n": next.name.length } as React.CSSProperties}>
           {next.name}
           <img src={`/images/bags/${next.slug}-sm.webp`} alt="" width={500} height={750} loading="lazy" />

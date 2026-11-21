@@ -33,7 +33,7 @@ export function Bands() {
     <div ref={root}>
       {coffees.map((coffee, i) => (
         <article className="band field" key={coffee.slug} style={fieldStyle(coffee)} data-field>
-          <TLink href={`/coffee/${coffee.slug}`} className="band-media" sheet={coffee.colors.ground} aria-label={`About ${coffee.name}`} tabIndex={-1}>
+          <TLink href={`/coffee/${coffee.slug}`} className="band-media" sheet={coffee.colors.ground} data-cursor="View" aria-label={`About ${coffee.name}`} tabIndex={-1}>
             <img
               src={`/images/bags/${coffee.slug}.webp`}
               alt={`A 250 g bag of ${coffee.name}`}

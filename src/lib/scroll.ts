@@ -36,6 +36,12 @@ export function scrollToTarget(target: string | HTMLElement, offset = 0) {
   else (typeof target === "string" ? document.querySelector(target) : target)?.scrollIntoView();
 }
 
+/** Jump to a scroll position at once (the scrollbar's drag). */
+export function scrollToY(y: number) {
+  if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
+  else window.scrollTo(0, y);
+}
+
 /** Hold the page still while a layer such as the bag drawer is open. */
 export function lockScroll(locked: boolean) {
   if (locked) lenis?.stop();

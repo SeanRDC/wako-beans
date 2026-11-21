@@ -44,7 +44,7 @@ export function Closeup() {
           <p className="num">
             {formatPeso(coffee.price)} for 250 g
           </p>
-          <TLink href={`/coffee/${coffee.slug}`} className="closeup-thumb" sheet={coffee.colors.ground} aria-label={`About ${coffee.name}`}>
+          <TLink href={`/coffee/${coffee.slug}`} className="closeup-thumb" sheet={coffee.colors.ground} data-cursor="View" aria-label={`About ${coffee.name}`}>
             <img src={`/images/bags/${coffee.slug}-sm.webp`} alt="" width={500} height={750} loading="lazy" />
           </TLink>
           <AddToBag slugs={[coffee.slug]} label="Add to bag" className="button button--wide" />

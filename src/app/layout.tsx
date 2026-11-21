@@ -3,8 +3,10 @@ import { Onest, Unbounded } from "next/font/google";
 import type { ReactNode } from "react";
 import { Bar } from "@/components/Bar";
 import { Drawer } from "@/components/cart/Drawer";
+import { Cursor } from "@/components/Cursor";
 import { Foot } from "@/components/Foot";
 import { Providers } from "@/components/Providers";
+import { Scrollbar } from "@/components/Scrollbar";
 import "@/styles/base.css";
 import "@/styles/type.css";
 import "@/styles/controls.css";
@@ -39,6 +41,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <main id="main">{children}</main>
           <Foot />
           <Drawer />
+          <Scrollbar />
+          <Cursor />
         </Providers>
         <div className="sheet" aria-hidden="true" />
       </body>

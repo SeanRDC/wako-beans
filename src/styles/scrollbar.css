@@ -1,0 +1,55 @@
+/* A thin scrollbar on the right edge, in the ink of the field beside it. */
+
+/* the system scrollbar gives way to it on mouse screens */
+html.has-scrollbar {
+  scrollbar-width: none;
+}
+
+html.has-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar {
+  --scrollbar-ink: var(--char);
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 55;
+  width: 16px;
+  touch-action: none;
+}
+
+.scrollbar[hidden] {
+  display: none;
+}
+
+.scrollbar-thumb {
+  position: absolute;
+  top: 0;
+  right: 5px;
+  width: 3px;
+  background: var(--scrollbar-ink);
+  opacity: 0.35;
+  will-change: transform;
+  transition: width 240ms var(--ease-out), right 240ms var(--ease-out), opacity 400ms ease, background 260ms ease;
+}
+
+/* awake while the page moves, near the pointer, or held */
+.scrollbar[data-awake="true"] .scrollbar-thumb,
+.scrollbar:hover .scrollbar-thumb {
+  opacity: 0.9;
+}
+
+.scrollbar:hover .scrollbar-thumb,
+.scrollbar[data-dragging="true"] .scrollbar-thumb {
+  right: 4px;
+  width: 7px;
+  opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .scrollbar {
+    display: none;
+  }
+}

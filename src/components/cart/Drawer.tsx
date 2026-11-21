@@ -63,7 +63,7 @@ export function Drawer() {
   return (
     <>
       <div className="drawer-veil" data-open={open} onClick={() => setOpen(false)} aria-hidden="true" />
-      <div ref={panelRef} className="drawer" data-open={open} role="dialog" aria-modal="true" aria-label="Your bag" data-lenis-prevent>
+      <div ref={panelRef} className="drawer" data-field data-open={open} role="dialog" aria-modal="true" aria-label="Your bag" data-lenis-prevent>
         <div className="drawer-top">
           <h2>Your bag</h2>
           <button ref={closeRef} type="button" className="drawer-close" onClick={() => setOpen(false)}>

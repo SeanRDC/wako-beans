@@ -120,6 +120,7 @@ export function Spin({ slug, name, scrollWith }: { slug: string; name: string; s
     <div
       ref={root}
       className="spin"
+      data-cursor="Drag"
       data-drag={drag}
       tabIndex={0}
       role="img"

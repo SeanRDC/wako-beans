@@ -88,6 +88,9 @@ export function Species() {
         // each ground covers the ones before it: rising when we go down, falling when we go back
         grounds.forEach((g, i) => {
           gsap.to(g, { clipPath: i <= next ? "inset(0% 0 0 0)" : "inset(100% 0 0 0)", duration: d, ease: "power3.inOut" });
+          // a ground clipped away still answers to hit-testing: take it out, so the bar and the
+          // pointer read their colours from the ground that shows
+          g.toggleAttribute("data-off", i > next);
         });
         plates.forEach((p, i) => {
           p.toggleAttribute("data-on", i === next);
@@ -129,6 +132,7 @@ export function Species() {
         el.classList.remove("is-pinned");
         // clear only what the animation set: the grounds keep their colours from the markup
         gsap.set(grounds, { clearProps: "clipPath" });
+        grounds.forEach((g) => g.removeAttribute("data-off"));
         gsap.set([...beans, ...el.querySelectorAll(".plate-name span, .plate-fade")], { clearProps: "transform,opacity,visibility" });
         rows.forEach((r) => r.removeAttribute("data-on"));
         plates.forEach((p) => p.removeAttribute("data-on"));

@@ -14,5 +14,9 @@ CLAUDE.md
 assets/3d/out
 assets/3d/**/__pycache__
 
+# test output
+test-results
+playwright-report
+
 # the farm film's cut shots: scripts/film.mjs fetches them again
 assets/found/film

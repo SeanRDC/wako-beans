@@ -16,7 +16,13 @@ import "@/styles/sheet.css";
 const unbounded = Unbounded({ subsets: ["latin"], weight: ["800"], variable: "--font-unbounded", display: "swap" });
 const onest = Onest({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-onest", display: "swap" });
 
+// Vercel sets this to the live address; locally the sharing picture resolves against localhost.
+const site = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(site),
+  openGraph: { type: "website", siteName: "Wako Beans", images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Five Wako Beans bags in a row" }] },
+  twitter: { card: "summary_large_image" },
   title: { default: "Wako Beans — five Philippine coffees, roasted every Tuesday", template: "%s — Wako Beans" },
   description:
     "Five bags from five heights of the Philippines, covering all four coffee species: arabica, robusta, excelsa and liberica. A portfolio concept by Sean Rhani Dela Cruz.",

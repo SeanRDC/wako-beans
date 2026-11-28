@@ -82,4 +82,15 @@ for (const kind of kinds) {
   }
 }
 
+// the sharing picture: the row of five on carmine
+const row = join(out, "row.webp");
+if (existsSync(row)) {
+  const strip = await sharp(row).resize(1130).toBuffer();
+  await sharp({ create: { width: 1200, height: 630, channels: 3, background: "#9c1220" } })
+    .composite([{ input: strip, gravity: "center" }])
+    .jpeg({ quality: 86 })
+    .toFile(join(root, "public", "og.jpg"));
+  made += 1;
+}
+
 console.log(`${made} images written to public`);

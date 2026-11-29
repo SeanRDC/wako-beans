@@ -1,6 +1,11 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
+// the portfolio note has been seen, so its card does not cover the page on a phone (e2e/notice.spec.ts tests it)
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("wako-beans-notice", "1"));
+});
+
 const pages = ["/", "/shop", "/coffee/atok", "/coffee/lipa", "/credits", "/orders"];
 
 for (const path of pages) {

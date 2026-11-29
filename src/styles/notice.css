@@ -1,0 +1,74 @@
+/* The portfolio note: a card that rises once a visit, bottom left, and leaves by itself or at the ×. */
+
+.notice {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 45;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  width: min(380px, calc(100vw - 32px));
+  padding: 16px 12px 18px 18px;
+  background: var(--char);
+  color: var(--white);
+  font-size: var(--step-small);
+  line-height: 1.4;
+  visibility: hidden; /* until it rises */
+  overflow: hidden;
+}
+
+.notice strong {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--sun);
+}
+
+.notice-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -10px -4px 0 0;
+  color: var(--white);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: color var(--t-hover) ease, transform 300ms var(--ease-out);
+}
+
+.notice-close:hover,
+.notice-close:focus-visible {
+  color: var(--sun);
+  transform: rotate(90deg);
+}
+
+.notice-close:active {
+  transform: rotate(90deg) scale(0.9);
+}
+
+/* the five seconds, running out along the bottom edge */
+.notice-time {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--sun);
+  transform-origin: left center;
+}
+
+@media (max-width: 760px) {
+  .notice {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+  }
+}

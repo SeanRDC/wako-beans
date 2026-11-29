@@ -5,6 +5,7 @@ import { Bar } from "@/components/Bar";
 import { Drawer } from "@/components/cart/Drawer";
 import { Cursor } from "@/components/Cursor";
 import { Foot } from "@/components/Foot";
+import { Notice } from "@/components/Notice";
 import { Providers } from "@/components/Providers";
 import { Scrollbar } from "@/components/Scrollbar";
 import "@/styles/base.css";
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Drawer />
           <Scrollbar />
           <Cursor />
+          <Notice />
         </Providers>
         <div className="sheet" aria-hidden="true" />
       </body>

@@ -1,6 +1,10 @@
 import { expect, test } from "@playwright/test";
 import { faqs } from "../src/content/home";
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("wako-beans-notice", "1"));
+});
+
 test("good to know: every question has its card and its answer", async ({ page }) => {
   await page.goto("/");
   const section = page.locator("#faq");

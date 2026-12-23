@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type CSSProperties } from "react";
 import { species } from "@/content/home";
-import { gsap, reducedMotion, ScrollTrigger } from "@/lib/scroll";
+import { gsap, ScrollTrigger } from "@/lib/scroll";
 import "@/styles/home/species.css";
 
 /*
@@ -28,7 +28,7 @@ export function Species() {
 
   useEffect(() => {
     const el = root.current;
-    if (!el || reducedMotion()) return;
+    if (!el) return;
 
     const plates = Array.from(el.querySelectorAll<HTMLElement>(".plate"));
     const canvases = plates.map((p) => p.querySelector("canvas")!);
@@ -65,12 +65,24 @@ export function Species() {
       },
       { rootMargin: "150% 0px" },
     );
-    near.observe(el);
 
+    // every part asks for motion in its query, so the section follows the setting while the page is open
     const mm = gsap.matchMedia();
+    const motion = "(prefers-reduced-motion: no-preference)";
+
+    mm.add(motion, () => {
+      near.observe(el);
+      if (loaded) plates.forEach((_, i) => draw(i, 0));
+      return () => {
+        near.unobserve(el);
+        // back to the still picture of each bean
+        plates.forEach((p) => p.classList.remove("has-frames"));
+        drawn.fill(-1);
+      };
+    });
 
     // wide screens: the plate pins and plays the four species in turn
-    mm.add("(min-width: 900px) and (min-height: 620px)", () => {
+    mm.add(`${motion} and (min-width: 900px) and (min-height: 620px)`, () => {
       el.classList.add("is-pinned");
       const stage = el.querySelector<HTMLElement>(".species-stage")!;
       const grounds = Array.from(el.querySelectorAll<HTMLElement>(".species-ground"));
@@ -141,7 +153,7 @@ export function Species() {
     });
 
     // narrow screens: four plates in a column, each bean turning as it crosses the screen
-    mm.add("(max-width: 899px), (max-height: 619px)", () => {
+    mm.add(`${motion} and (max-width: 899px), ${motion} and (max-height: 619px)`, () => {
       const triggers = plates.map((p, i) =>
         ScrollTrigger.create({
           trigger: p,

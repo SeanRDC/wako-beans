@@ -3,7 +3,9 @@
 **Five Philippine coffees, from 1,800 metres down to 310, covering all four coffee species.**
 A scroll-driven concept coffee shop, with bags and beans modelled in Blender, a film that plays as you scroll, and a shop that works from the bag to the order confirmation.
 
-![Status](https://img.shields.io/badge/status-in%20development-f2b632?style=for-the-badge)
+**Live: [wako-beans.vercel.app](https://wako-beans.vercel.app)**
+
+[![Status](https://img.shields.io/badge/status-live-0f3d30?style=for-the-badge)](https://wako-beans.vercel.app)
 ![Portfolio project](https://img.shields.io/badge/portfolio-concept%20project-9c1220?style=for-the-badge)
 
 ### Built with
@@ -41,7 +43,7 @@ A scroll-driven concept coffee shop, with bags and beans modelled in Blender, a 
 ![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge)
 ![axe-core](https://img.shields.io/badge/axe--core_a11y-663399?style=for-the-badge)
 ![ESLint](https://img.shields.io/badge/ESLint-4B32C3?style=for-the-badge&logo=eslint&logoColor=white)
-![Lighthouse](https://img.shields.io/badge/Lighthouse_desktop-99--100-0F3D30?style=for-the-badge&logo=lighthouse&logoColor=white)
+![Lighthouse](https://img.shields.io/badge/Lighthouse-100-0F3D30?style=for-the-badge&logo=lighthouse&logoColor=white)
 
 > **This is a portfolio project.** Wako Beans is not a real company. The shop works end to end so you can try it, but nothing is charged and no coffee ships. It is the sibling of [Wako Matcha](https://wako-matcha.vercel.app/), with a design of its own.
 
@@ -123,11 +125,11 @@ Everything in `assets/3d` is built by script, so every render can be made again 
 
 ## Checks
 
-| Check | Result (local production build) |
+| Check | Result |
 | --- | --- |
-| Lighthouse, desktop | Performance 99–100 · Accessibility 100 · Best practices 100 · SEO 100 |
-| Lighthouse, phone | Performance 91–100 · Accessibility 100 · Best practices 100 · SEO 100 |
-| Scrolling the whole home page | no frames over 33 ms on desktop; layout shift 0.0001 |
+| Lighthouse, desktop (live site, 23 December 2026) | Performance 100 · Accessibility 100 · Best practices 100 · SEO 100 |
+| Lighthouse, phone (live site, 23 December 2026) | Performance 100 · Accessibility 100 · Best practices 100 · SEO 100 |
+| Scrolling the whole home page (local production build) | no frames over 33 ms on desktop; layout shift 0.0001 |
 | Unit tests (Vitest) | prices, discounts, standing orders, roast days, order rules |
 | End to end (Playwright) | buying a coffee, the saved bag, set prices, standing orders, the Q&A, the portfolio note, a 404, and an accessibility scan of every page, on desktop and phone |
 
@@ -175,7 +177,9 @@ node scripts/film.mjs                                                     # the 
 
 ## Status
 
-In development. The site is complete and is being committed feature by feature. The live link will be added once it's published.
+Complete and live at [wako-beans.vercel.app](https://wako-beans.vercel.app), hosted on Vercel.
+
+The Lighthouse scores are from one run each on the home page, the shop and the Atok page.
 
 ## Credits
 
